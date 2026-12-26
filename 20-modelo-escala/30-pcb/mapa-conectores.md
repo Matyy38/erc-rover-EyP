@@ -84,12 +84,14 @@ o más, el fusible general va de 20 A retardado.
 **Lo que quedó (al 15-nov-2026): F3..F6 de 5 A, uno por driver, y todos los cables terminados**
 (salvo el del ACS712, que se quemó; ver [sensado-corriente](../20-electronica/sensado-corriente.md)).
 Con 5 A el fusible protege al cable en las tres lecturas de la tabla, incluida la de ~22 AWG, así que
-deja de importar cuál es. Corrección de lo que decía esta sección antes: un bloqueo de 5,5 A es
+deja de importar cuál es; los cables ya se probaron en banco con los cuatro motores y se dan por
+adecuados, aunque el calibre exacto no está asentado. Corrección de lo que decía esta sección antes: un bloqueo de 5,5 A es
 1,1 veces la nominal, y los fusibles de 5x20 (IEC 60127) y los de cuchilla soportan eso sin cortar
 durante mucho tiempo; recién a 1,35-2 veces la nominal cortan en minutos. Con la batería recién
 cargada (14,4 V) el bloqueo sube a ~6,6 A (1,3 veces): aguanta los segundos de un bloqueo de
 ensayo, pero un bloqueo sostenido puede cortar. Eso es aceptable y es lo que tiene que pasar. Falta
-asentar el tipo (5x20 rápido o retardado, o de cuchilla): queda como **V14** en
+asentar el tipo: van en los portafusibles 5x20 a clip de la placa, y no se sabe si son F (rápido) o
+T (retardado). Queda como **V14** en
 [pendientes-de-verificacion](pendientes-de-verificacion.md).
 
 ### Márgenes de los conectores de potencia (V4) — ya no aplica (8-oct-2026)
@@ -131,8 +133,9 @@ genera contactos intermitentes imposibles de diagnosticar después.
 
 **Estado al 23-oct-2026:** los mazos de señal y potencia con conectores con traba están casi
 terminados. Faltan los largos definitivos, las punteras y los cables a los motores, porque los
-motores los tiene Mecánica. La correspondencia driver ↔ rueda ↔ servo ↔ encoder se fija y se
-rotula cuando estén los motores.
+motores los tiene Mecánica. **Al 15-nov:** cables terminados y la correspondencia driver ↔ rueda ↔
+servo ↔ encoder fijada (1 = FR, 2 = FL, 3 = RL, 4 = RR, tabla en
+[40-firmware/mapa-gpio.md](../40-firmware/mapa-gpio.md)); falta rotular el mazo.
 
 ---
 

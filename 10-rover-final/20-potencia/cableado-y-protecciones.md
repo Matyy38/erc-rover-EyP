@@ -1,28 +1,29 @@
 ---
 titulo: Cableado y protecciones — rover real
 estado: en revision
-fecha: 2026-09-16
-fuente: requisitos-motor-rover-real.md (Implicancias eléctricas) + 00-contexto-maestro.md §3 y §8
+fecha: 2026-12-26
+fuente: requisitos-motor-rover-real.md (Implicancias eléctricas) + 00-contexto-maestro.md §3 y §8; presupuesto-corriente.md §5
 ---
 
 # Cableado y protecciones del rover real
 
 Lo que se desprende de los requisitos de motor para el lado eléctrico: calibres, fusibles y el dato
-que define el driver. Es dimensionamiento preliminar: se rehace cuando cierren el diámetro de rueda y
-el μ, que mueven los requisitos ~20%.
+que define el driver. Es dimensionamiento preliminar: se rehace cuando haya motor elegido y se conozcan
+el μ real y el torque en arena.
 
 ---
 
 ## 1. Implicancias eléctricas de los requisitos de motor
 
-- La potencia sostenida de tracción está calculada en [presupuesto-corriente.md](presupuesto-corriente.md).
-  El número original de la hoja de Mecánica quedó corregido a menos de la mitad.
-- A 24 V: ~5 A nominales por motor. Con stall de 3–5× la nominal, los picos transitorios del bus
-  pueden llegar a 60–100 A si arrancan los cuatro juntos.
+- La potencia y la corriente sostenidas de tracción (30° a 1 m/s) están calculadas en
+  [presupuesto-corriente.md](presupuesto-corriente.md) §5.
+- A 24 V, por motor: 3,7 a 4,6 A de bus en promedio, y hasta ~6,4 A en una rueda trasera, que carga más
+  en subida. Son corrientes **sostenidas**, no de pico. Con bloqueo de 3 a 5 veces la nominal
+  (convención, no dato), los picos del bus pueden llegar a 45–95 A si arrancan los cuatro juntos.
 - El dato que define el driver **no** es la corriente nominal sino la corriente de stall a la tensión
   de bus. Pedirlo siempre al fabricante.
-- Cableado estimado a 24 V: AWG 12–14 siliconado por rama, troncal más grueso. Los fusibles se
-  dimensionan para proteger el cable, no el motor.
+- Cableado estimado a 24 V: AWG 12–14 siliconado por rama, troncal más grueso: lleva 14,9 a 18,6 A
+  sostenidos solo de tracción. Los fusibles se dimensionan para proteger el cable, no el motor.
 
 ---
 
@@ -74,8 +75,10 @@ directamente sobre este archivo:
 
 ## 5. Pendiente
 
-- Calibres y fusibles definitivos: bloqueados por el diámetro de rueda y el μ, que mueven los
-  requisitos de torque ~20% y con ellos la corriente.
+- Calibres y fusibles definitivos: bloqueados por el μ real, el torque en arena y el rendimiento del
+  motor que se elija (hoy 0,55 supuesto). El diámetro de rueda ya no bloquea: 300 mm (11-dic).
 - Corriente de bloqueo a 24 V del motor que se elija: es el dato que define el driver, y hoy no hay
   motor elegido. Ver [10-locomocion/candidatos-motores.md](../10-locomocion/candidatos-motores.md).
+- Rama de dirección: calibre y fusible de los cuatro NEMA 23, bloqueados por la elección del driver. Ver
+  [electronica-direccion.md](electronica-direccion.md).
 - Consumo de brazo, cómputo, comunicaciones y ciencia: sin eso no se cierra el troncal ni la batería.

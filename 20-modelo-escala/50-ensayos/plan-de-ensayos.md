@@ -1,215 +1,254 @@
 ---
 titulo: Plan de ensayos del modelo a escala
 estado: vigente
-fecha: 2026-10-21
-fuente: metodologia-modelo-escala-y-presupuesto-pdb.md §6, §3.2 opción A y §2.7; protocolo de ensayos rev. 1.0 (jul-2026), corregido en rev. 2.0
+fecha: 2026-12-26
+fuente: plan de ensayos rev. 3.0 (11-dic-2026), más lo aprendido en las corridas de arena del 26-dic-2026
 ---
 
-# Plan de ensayos
+# Plan de ensayos (rev. 3.0)
 
-Qué se ensaya, en qué orden y por qué. Los instrumentos y la cadena de medición están en
-[instrumentacion.md](instrumentacion.md).
+**Objetivo:** saber cuánto torque tiene que dar cada motor del rover real para subir 30° sostenidos y
+moverse en arena. Se mide en el modelo y se pasa al rover real con λ = 0,5:
 
-**Versión para compartir:** `Plan_Ensayos_Modelo_Rover_ERC_rev2.docx` (rev. 2.0, 28-sep-2026),
-en la carpeta `Desktop\Rover`, fuera del repo. Tiene los procedimientos completos, las planillas de
-registro y la tabla de fallas típicas. Reemplaza al protocolo rev. 1.0 (jul-2026). **Si el docx y
-este archivo no coinciden, manda este archivo.**
+$$T_{real} = 8\cdot T_{duro} + 4\cdot(T_{arena} - T_{duro})$$
+
+**Versión para imprimir, con planillas de registro:**
+[Ensayos_Traccion_Modelo_ERC_rev3.pdf](../../Claude%20outputs/Ensayos_Traccion_Modelo_ERC_rev3.pdf).
+Si el PDF y este archivo no coinciden, **manda este archivo**. Reemplaza al
+[plan rev. 2.0](../../90-archivo/plan-de-ensayos-rev2.md).
+
+| Qué buscás | Dónde |
+|---|---|
+| Escala, masa objetivo, lastre y corrientes esperadas | [10-metodologia-similitud.md](../10-metodologia-similitud.md) |
+| Instrumentos y cadena de medición | [instrumentacion.md](instrumentacion.md) |
+| Lo que ya se midió | [resultados-ensayos.md](resultados-ensayos.md) |
 
 ---
 
 ## Secuencia
 
-| Fase | Ensayo | Qué entrega | Depende de |
-|---|---|---|---|
-| 0 | Preparación y seguridad | Placa segura para energizar la tracción. Firmware de registro | nada |
-| 1 | **Ensayo 0: ángulo de deslizamiento** | μ real. Fija el ángulo del Ensayo D | superficie representativa y rampa (Mecánica) |
-| 2 | Calibración de sensores | Ganancia y cero de TMCS y ACS712 contra multímetro. Cierra V11 y V9 | fase 0 |
-| 3 | **Ensayo A**: constante de torque | K, I₀ y R de cada motor | fase 2 |
-| 4 | **Ensayo A'**: cadena bajo modulación | Valida I_batería ≈ D · I_motor | fase 3 |
-| 5 | Ensayo B: fuerza contraelectromotriz | Verificación cruzada de K | fase 3 |
-| 6 | Ensayo C: encoders | Los 4 canales validados (hoy hay uno) | fase 0 |
-| 7 | **D0**: ensayo de método en piso duro | Método del D depurado. **No se usa para extrapolar** | fases 1 a 4 |
-| 8 | **Ensayo D definitivo** | Torque del rover real | escala cerrada, modelo pesado, respuesta de Mecánica |
+| # | Ensayo | Qué entrega | Qué hace falta | Depende de | Estado al 26-dic |
+|---|---|---|---|---|---|
+| 0 | Preparación y seguridad | Rover seguro para energizar | firmware de ensayo | – | parcial |
+| 1 | **Ensayo 0: ángulo de deslizamiento** | μ real; fija el ángulo del Ensayo D | tabla como rampa, ruedas trabadas | 0 | sin correr |
+| 2 | Ensayo CM: carga por eje y centro de masa | Dónde va el lastre y qué ruedas patinan primero | balanza de baño, tacos | – | sin correr |
+| 3 | Ensayo C: encoders y radio efectivo | Cuentas confiables y R con carga | cinta métrica | 0 | sin correr |
+| 4 | **Ensayo A: constante del motor** | K, I₀ y R de cada motor | fuente de banco, brazo, balanza de cocina, multímetro | – | sin correr |
+| 5 | Ensayo A': corrección por ciclo de trabajo | Comprueba I_motor = I_TMCS / D | multímetro en serie | 4 | sin correr |
+| 6 | Ensayo B (opcional) | K por un segundo camino | fuente, multímetro | 4 | sin correr |
+| 7 | D0: ensayo de método | Procedimiento depurado. **No se extrapola** | anclaje, balanza de gancho | 1, 3, 4, 5 | sin correr |
+| 8 | **D: ensayo definitivo** | Torque del rover real | lastre, rampa, superficies | 7 | sin correr |
 
-Las fases 0 a 7 no dependen de la escala. Solo el D definitivo queda bloqueado por la decisión de
-rueda o lastre ([10-metodologia-similitud.md](../10-metodologia-similitud.md) §0) y por la consulta a
-Mecánica.
+Las tres corridas en arena de diciembre son preliminares y no reemplazan a ninguno.
+
+**Qué dejó de hacer falta respecto de la rev. 2.0:**
+
+- La calibración formal del TMCS: el 10-dic dio ~20 mA de diferencia contra el tester, que alcanza.
+- El ACS712 en la pata de un motor: el Ensayo A' se hace con el multímetro en serie. Se sacrifica la
+  comparación continua en marcha; se gana no depender de un sensor que hay que reponer.
+- Reimprimir ruedas: las de 150 mm son las correctas.
+
+**Seguridad en todos los ensayos.** Una persona con la mano en la seta. Nadie con las manos cerca de
+las ruedas al energizar. Corridas de pocos segundos con pausa: desde ~25° cada motor pasa su límite
+térmico continuo. Batería en reposo ≥ 12,6 V al empezar cada serie.
+
+## Firmware
+
+| Sketch | Usarlo para | Cuidado |
+|---|---|---|
+| `Rover_Ensayos` | todos los ensayos del plan | el signo de las rpm no está corregido: la rueda 1 cuenta al revés |
+| `Rover_Ensayos_Lazo` | lo mismo, **con el lazo apagado** (así arranca) | corrige el signo de rpm y cuentas: no comparar sus CSV directo con los de `Rover_Ensayos` |
+
+**El lazo de velocidad va apagado en los ensayos de torque.** Con lazo, cada rueda tiene su propio D y
+la cuenta I_motor = I_TMCS / D deja de ser exacta, porque necesita el mismo D en las cuatro. En el CSV,
+usar solo las filas con `estado_Imotor` = `D_IGUAL`.
+
+Los dos sketches registran una fila cada 40 ms en RAM, hasta 60 s, y se bajan por WiFi. **La RAM se
+borra al apagar.** La rampa lenta sube el duty ~2 % por segundo, marca 1 cuando patina la primera
+rueda (más de 5 rpm), marca 2 cuando patinan todas, y frena. Solo con el rover anclado.
 
 ---
 
 ## Fase 0 — preparación y seguridad
 
-Condiciones para energizar la tracción:
+Si algo de esta lista falla, no se corre:
 
-- Seta verificada: con la seta apretada, circuito abierto entre nodo A y riel conmutado (V7).
-- Fusibles F3..F6 y general instalados con valor asentado. Propuesta en el
-  [BOM](../30-pcb/bom.md), según el calibre del cable soldado (8-oct).
-- **V1 verificado con osciloscopio** tras el pull-up en L_PWM_4: las dos entradas del driver 4 en
-  alto durante todo el arranque, y el motor 4 quieto al encender.
-- Correspondencia driver ↔ rueda ↔ servo ↔ encoder rotulada en mazo y firmware.
-- Dupont de fábrica reemplazados, 3 × 100 nF soldados en cada motor, mazos de potencia y señal
-  separados.
-- Firmware de registro: marca de tiempo, cuentas de encoder acumuladas en 32 bits (el PCNT desborda
-  cada 2,8 s), **D comandado por rueda**, V_bat, canales del ADS1115, ángulo del MPU6050, causa del
-  último reinicio (para observar V3). Salida por Wi-Fi: el cable USB tira del modelo en el tiro en
-  barra.
+- Seta probada: corta los drivers (V7).
+- Fusibles F3..F6 y general colocados. Falta asentar el tipo (V14) y el valor del general: ver
+  [BOM](../30-pcb/bom.md).
+- Al encender, el motor 4 no se mueve (V1).
+- **Prisioneros de los cuatro piñones ajustados y marcados con pintura.** En arena el motor 4 giró en
+  falso.
+- Batería en reposo ≥ 12,6 V, y **caída de tensión entre batería y placa revisada con carga**.
+- Brazo trabado y lastre firme.
+- Encoders, MPU y ADS1115 en OK en el monitor serie; signo de cada encoder verificado.
+- Tara hecha con los motores parados y, en rampa, con el rover ya en el ángulo.
+- CERO INCLINACIÓN con el rover en plano, y **MPU contrastado contra un inclinómetro**: en arena marcó
+  24,7° en una pendiente medida de 40°, sin causa confirmada
+  ([resultados-ensayos.md](resultados-ensayos.md) §1.4).
+
+Pendientes de la placa que no frenan los ensayos pero ensucian la medición: desacople local en cada
+BTS7960 ([drivers-bts7960](../20-electronica/drivers-bts7960.md)) y 3 × 100 nF en cada motor.
 
 ## Ensayo 0 — ángulo de deslizamiento, primero y gratis
 
-El conflicto abierto con Mecánica (μ = 0,4 contra 30°) se cierra empíricamente: se sube la rampa
-hasta que el modelo desliza, y en ese ángulo
+Cierra el conflicto 2 de
+[03-conflictos-abiertos.md](../../00-contexto/03-conflictos-abiertos.md): μ = 0,4 contra 30°.
 
 $$\mu = \tan\theta_{deslizamiento}$$
 
-El coeficiente de fricción es **adimensional**: no escala, no tiene λ, no tiene error de
-extrapolación. El valor medido en el modelo es directamente el del rover real, siempre que rueda y
-superficie sean del mismo material.
+μ no escala: vale tal cual para el rover real si rueda y superficie son del mismo material.
 
-Procedimiento: ruedas **trabadas mecánicamente** (el motor en cortocircuito solo frena en
-movimiento), servos al centro, rampa subida a ~1°/s, ángulo con inclinómetro y con el MPU6050,
-cinco repeticiones por orientación (trompa arriba y cola arriba).
+1. Trabar las cuatro ruedas contra la horquilla con precintos (el motor en cortocircuito solo frena en
+   movimiento). Servos rectos.
+2. CERO ENCODERS y empezar el registro.
+3. Subir la tabla a ~1° por segundo y anotar el ángulo al empezar a resbalar, con inclinómetro y MPU.
+4. Cinco repeticiones trompa arriba y cinco cola arriba, a 10,0 y a 12,5 kg.
 
-Lectura: por debajo de 21,8° el μ es peor que el 0,4 de Mecánica; entre 21,8° y 30° el rover no se
-sostiene en 30° por fricción con ningún motor; desde 30° la pendiente es sostenible. ±1° de error da
-±4 a 6 % en μ.
+**Pasa si** las cinco repeticiones quedan dentro de ±1,5°. Si un encoder contó, la rueda giró y la
+corrida no vale. ±1° de error da ±4 a 6 % en μ.
 
-**El resultado fija el ángulo del Ensayo D:** se ensaya unos 5° por debajo del ángulo de
-deslizamiento (criterio empírico).
+**Lectura:** por debajo de 21,8° el μ es peor que el declarado; entre 21,8° y 30° el rover no sube 30°
+con ningún motor; desde 30° la pendiente es posible. **Fija el ángulo del Ensayo D:** unos 5° menos que
+el de deslizamiento (criterio empírico).
 
-Cierra el conflicto 2 de
-[00-contexto/03-conflictos-abiertos.md](../../00-contexto/03-conflictos-abiertos.md). Conviene
-hacerlo **antes** de la consulta a Mecánica: se les lleva un número medido para confirmar o
-discutir.
+Sobre madera sirve para el método y para la rampa, no para el μ de la competencia.
 
-## Calibración de sensores
+## Ensayo CM — carga por eje y altura del centro de masa
 
-- **TMCS1126:** bus a tensión nominal, carga resistiva conocida (lámparas de auto de 12 V o
-  resistencias de potencia) en la salida de un driver al 100 % de ciclo, que es continua pura.
-  Multímetro en serie, 5 puntos entre 0 y ~9 A. Confirma 100 mV/A, el signo (V11) y la tensión de
-  VOC (V9). Se lee el mismo punto por IO33 y por el ADS1115 para cuantificar la mejora.
-- **ACS712:** fuente de banco, carga resistiva, multímetro en serie, 5 puntos entre 0 y 5 A **en los
-  dos sentidos**. Esperado 66 mV/A y cero en la mitad de su alimentación.
-- Aceptación: apartamiento de la recta < 1 % del fondo usado, cero estable ±20 mA en 10 minutos.
+1. Ruedas delanteras sobre la balanza, traseras sobre tacos de la misma altura: anotar W_del.
+2. Masa total W y distancia entre ejes L. El centro de masa queda a b = L · W_del / W del eje trasero.
+3. Levantar el eje trasero una altura H de 10 a 15 cm y anotar W_del2. Con sen α = H / L y r = 75 mm:
 
-## Ensayo A — constante de torque, fuera de la PDB
+$$h_{CM} = r + \frac{L\,(W_{del2} - W_{del})}{W\,\tan\alpha}$$
 
-La calibración de K exige continua pura sin modulación, y eso solo se consigue alimentando el motor
-directo desde la fuente de banco, fuera de la PDB. Brazo sobre el eje de salida apoyado en balanza,
-de 1 a 8 V, pulsos de 3 s como máximo y 60 s de enfriamiento. Se obtienen K, I₀ y **R** (pendiente
-de tensión contra corriente, que se usa en el Ensayo B).
+Repetir con el brazo y con cada configuración de lastre. **Pasa si** dos mediciones con H distinta
+difieren menos de 1 cm. Cuidado con ruedas que giran al levantar.
 
-**El TMCS no participa de este ensayo.** Con la fuente entre 1 y 8 V no arrancan ni el LM2596 ni la
-bobina del relé, así que el sensor de placa no ve el motor. En serie con el motor van el
-**multímetro** (referencia) y el **ACS712**, que queda en la misma posición en el Ensayo D: su error
-de ganancia se cancela para esa rueda. La pata del motor se desconecta del driver y se alimenta
-desde la fuente; con la seta apretada la tracción queda muerta y la lógica viva para registrar.
+## Ensayo C — encoders y radio efectivo
 
-Aceptación: K = 0,592 N·m/A ±20 %, I₀ bloqueado entre 0,2 y 0,5 A, R = 2,18 Ω ±20 %, R² > 0,99,
-dispersión de K entre motores < 15 %.
+- **Cuentas:** 10 vueltas a mano = 57 600 ±20 en los cuatro canales, y repetir con el motor girando
+  con carga. Si aparecen cuentas de más: primero el filtro del PCNT, después pull-ups de 2,2 k.
+  **No usar 10 nF** ([encoders-pcnt.md](../20-electronica/encoders-pcnt.md)).
+- **Radio efectivo:** 3 m en línea recta al 30 %, con la masa de ensayo. R = d / (2π · vueltas). Tres
+  corridas dentro de ±1 %. **Hace falta sí o sí con las ruedas nuevas**, que se deforman bastante.
+- **Desvío:** con el rover levantado y el mismo duty en las cuatro, anotar las rpm.
 
-El análisis superado del que nació esta opción está en
-[90-archivo/analisis-sensado-superado.md](../../90-archivo/analisis-sensado-superado.md).
+## Ensayo A — constante del motor, fuera de la PDB
 
-## Ensayo A' — cadena bajo modulación (nuevo)
+Es el que más incertidumbre saca: hoy K = 0,592 N·m/A sale de la hoja, con ±20 %.
 
-Mismo montaje del A, pero con el motor conectado a su driver y el bus en batería. Ciclos de 10, 20,
-30 y 40 % con el motor bloqueado. Se comparan ACS712 (corriente de motor), TMCS (corriente de
-batería) y balanza.
+El motor se alimenta **directo de la fuente de banco**, porque hace falta continua pura: así la
+corriente del multímetro es exactamente la del motor. Eje trabado con un brazo de ~100 mm apoyado en
+una balanza de cocina.
 
-| Comparación | Criterio |
-|---|---|
-| I_TMCS / D contra ACS712 | dentro del 5 % |
-| Torque de la balanza contra K · (I_ACS − I₀) | dentro del 5 % |
+1. Brazo horizontal; tarar la balanza con el brazo apoyado y el motor sin tensión.
+2. Pulsos de 3 s como máximo a 1, 2, 4, 6 y 8 V, con 60 s de pausa. Anotar corriente y gramos.
+3. Repetir en el otro sentido y en los cuatro motores.
 
-Si falla la primera, la corrección por D no alcanza y el canal de torque por rueda pasa a ser el
-ACS712. Si falla la segunda, la calibración en continua no vale bajo PWM.
+$$\tau = K\,(I - I_0) \qquad \tau = \frac{gramos}{1000}\cdot 9{,}81\cdot d$$
 
-## Ensayo B — fuerza contraelectromotriz
+| Tensión | Corriente esperada | Torque esperado | Balanza, brazo de 100 mm | Calor en el motor |
+|---|---|---|---|---|
+| 1 V | 0,46 A | 0,15 N·m | 156 g | 0,5 W |
+| 2 V | 0,92 A | 0,43 N·m | 433 g | 1,8 W |
+| 4 V | 1,83 A | 0,97 N·m | 987 g | 7,3 W |
+| 6 V | 2,75 A | 1,51 N·m | 1540 g | 16,5 W |
+| 8 V | 3,67 A | 2,05 N·m | 2094 g | 29,4 W |
 
-Motor libre a 6, 9 y 12 V; E = V − I·R con **la R medida en el Ensayo A**, no la de hoja. η
-despejado entre 0,55 y 0,70 da la calibración por coherente.
+**Pasa si** los puntos quedan alineados (R² > 0,99), K = 0,592 N·m/A ±20 %, I₀ entre 0,2 y 0,5 A,
+R = 2,18 Ω ±20 %, y K entre motores difiere menos del 15 %. Un motor caliente corre K y R: respetar
+las pausas.
 
-## Ensayo C — encoders
+## Ensayo A' — corrección por ciclo de trabajo
 
-Diez vueltas a mano = 57 600 cuentas ±20, en los cuatro canales, después con el motor girando con
-carga. Si aparecen cuentas espurias, primero el filtro de glitch del PCNT, después pull-ups de 2,2 k,
-último recurso RC de 2,2 k + 1 nF. **No usar 10 nF** ([encoders-pcnt.md](../20-electronica/encoders-pcnt.md)).
+Con PWM, el TMCS mide corriente de batería, D · I_motor. Este ensayo comprueba que dividir por D da
+la del motor.
+
+Motor bloqueado, conectado a su driver y con la batería. Selector RUEDAS en esa sola rueda y
+multímetro en serie con el motor. A 10, 20, 30 y 40 % durante 3 s, anotar multímetro, I de la página
+y D.
+
+**Pasa si** I_TMCS / D coincide con el multímetro dentro del 5 %. Si falla, el torque por corriente
+queda solo para piso duro con la balanza como referencia, y se revisa antes de ir a arena.
+
+## Ensayo B (opcional) — fuerza contraelectromotriz
+
+Motor libre a 6, 9 y 12 V; E = V − I·R con **la R medida en el Ensayo A**, no la de hoja. Un
+rendimiento despejado entre 0,55 y 0,70 da la K por buena.
 
 ## D0 — ensayo de método en piso duro
 
-Con las ruedas actuales, antes de cerrar la escala. Sus números **no** se extrapolan. Verifica:
+El rover, en plano, tira de una soga atada a un anclaje a través de la balanza de gancho. La rampa
+lenta sube el PWM hasta que patina.
 
-| Verificación | Criterio |
-|---|---|
-| Torque por barra contra torque por corriente corregido por D | dentro del 15 % |
-| TMCS / (4 · D) contra ACS712, en plano | dentro del 10 % |
-| Umbral a dos velocidades (por ejemplo 60 y 90 rpm) | cambia menos del 5 % |
-| Repetibilidad, 3 corridas | dispersión < 10 % |
-| Muestras perdidas, reinicios, caídas de 3,3 V | ninguno (observación de V3) |
+1. Soga paralela al piso y alineada con el rover. Rumbo 0, tara, CERO ENCODERS.
+2. Filmar juntas la balanza y la página.
+3. RAMPA LENTA. Cuando frena, parar el registro y bajar el CSV.
+4. Tres corridas por masa (10,0 y 12,5 kg).
 
-El criterio de dos velocidades es el que justifica correr con la batería de plomo sin regular:
-con lazo cerrado de velocidad el firmware compensa la caída subiendo D mientras quede margen. Se
-arranca cada serie con la batería en reposo ≥ 12,6 V y se descartan corridas con D saturado al
-100 %. Es una convención de ensayo, no un dato: se valida en el D0.
+**Torque umbral (definición propuesta, a confirmar con Mecánica):** se informan dos puntos, cuando
+patina la primera rueda (marca 1) y cuando patinan todas (marca 2).
+
+- Por balanza: T = F · R_efectivo (total de las cuatro).
+- Por corriente: T = 4 · K · (I_TMCS / D − I₀).
+
+**Pasa si** los dos métodos coinciden dentro del 15 %, la dispersión de tres corridas es menor al 10 %
+y no hay reinicios ni filas perdidas en el CSV.
+
+Fuerza máxima esperada con el rover en plano (F = μ·m·g):
+
+| Masa | μ = 0,4 | μ = 0,6 | μ = 0,8 | Corriente por motor con μ = 0,8 |
+|---|---|---|---|---|
+| 10,0 kg | 39 N | 59 N | 78 N | 2,7 A |
+| 12,5 kg | 49 N | 74 N | 98 N | 3,3 A |
+
+Balanza de gancho de 20 kg o más, si puede con retención del máximo.
 
 ## Ensayo D definitivo
 
-Piso duro y arena el mismo día, misma batería, mismo ángulo θ_D, tres corridas por superficie
-como mínimo. Tiro en barra (anclaje abajo, T = (F + m·g·sen θ)·R) y corriente en simultáneo.
-Torque umbral: el torque cuando el deslizamiento supera el 20 %, convertido con el K de cada
-motor y corregido por D. La definición operativa se confirma con Mecánica (su informe §1.8).
+Igual que el D0, en piso duro y en arena, en plano y en rampa al ángulo θ_D, a 10,0 y 12,5 kg:
+2 superficies × 2 ángulos × 2 masas × 3 corridas = **24 corridas**. Duro y arena el mismo día y con la
+misma batería.
 
-En arena la barra y la corriente **no** tienen que coincidir: la diferencia es la resistencia de
-compactación (ver [instrumentacion.md](instrumentacion.md)).
+- En rampa, anclaje abajo: T = (F + m·g·sen θ) · R_efectivo.
+- **Arena:** lecho de al menos tres largos del modelo y ~10 cm de profundidad (criterio empírico),
+  rastrillado y nivelado igual antes de cada corrida. Eso importa más que la precisión del sensor.
+- En arena, barra y corriente **no** tienen que coincidir: la diferencia es la resistencia de
+  compactación ([instrumentacion.md](instrumentacion.md)).
+- Piedra partida, aparte y solo cualitativa: las piedras no se achican con la escala.
 
-$$T_{real} = \frac{T_{duro}}{\lambda^3} + \frac{T_{arena} - T_{duro}}{\lambda^2}$$
-
-Condiciones previas: escala cerrada, modelo pesado con todo montado, diámetro de rueda medido con
-calibre, altura del CM medida contra 0,346 m · λ, Ensayos 0, A, A' y D0 aprobados.
-
-Corriente esperada en la subida en piso duro (casi estático, sin rodadura), por rueda y total:
-
-| θ | 150 mm, 5,5 kg (actual) | 111 mm, 5,5 kg (reimpresión) | 150 mm, 10 kg (lastre) |
-|---|---|---|---|
-| 15° | 0,64 A · 2,6 A | 0,53 A · 2,1 A | 1,00 A · 4,0 A |
-| 20° | 0,78 A · 3,1 A | 0,63 A · 2,5 A | 1,26 A · 5,1 A |
-| 25° | 0,92 A · 3,7 A | 0,73 A · 2,9 A | 1,51 A · 6,1 A |
-| 30° | 1,05 A · 4,2 A | 0,83 A · 3,3 A | 1,75 A · 7,0 A |
-
-Todo dentro del rango lineal del TMCS (±15,5 A).
+**Condiciones previas:** masa objetivo alcanzada con lastre, radio efectivo medido, y Ensayos 0, CM,
+C, A, A' y D0 aprobados.
 
 ---
 
-## Qué se le pide a Mecánica
+## Si el rover se desvía al avanzar
 
-Además de las tres preguntas de
-[03-conflictos-abiertos.md](../../00-contexto/03-conflictos-abiertos.md) §4:
+| Paso | Qué hacer | Qué se sacrifica |
+|---|---|---|
+| 1. Diagnosticar | Rover levantado, mismo duty (40 %), comparar rpm en la página | nada |
+| 2. Alinear | Rumbo 0, hilo a lo largo del chasis, botones ±1° por rueda | nada |
+| 3. Guiar | En rampa, un listón lateral. En tiro, la soga ya lo mantiene derecho | algo de rozamiento con el listón |
+| 4. Solo si las rpm difieren más de 5 % | Factor fijo por rueda, medido en el aire | un error chico en I_TMCS / D |
 
-1. Decisión sobre las ruedas del modelo: reimprimir o lastrar
-   ([10-metodologia-similitud.md](../10-metodologia-similitud.md) §0).
-2. Material y dibujo de la rueda real, y que el modelo use el mismo.
-3. Superficie de piso duro representativa del terreno ERC.
-4. Rampa inclinable de 0 a 40° con traba de ángulo.
-5. Anclaje rígido para el tiro en barra.
-6. Lecho de arena: al menos tres largos del modelo; ~10 cm de profundidad como punto de partida
-   (criterio empírico).
-7. Definición operativa del «torque umbral» de su informe §1.8.
-8. Dónde se puede agregar o mover masa en el modelo.
+No usar el lazo de velocidad para esto durante los ensayos de torque.
 
----
+## Qué falta de Mecánica
+
+La lista única está en
+[03-conflictos-abiertos.md](../../00-contexto/03-conflictos-abiertos.md) §4. Para el plan pesan sobre
+todo la definición de torque umbral, una superficie más parecida al terreno que la madera y el ancho
+de la rueda real. También hace falta coordinar el lecho de arena para el Ensayo D.
 
 ## Próximos pasos
 
-1. **Decidir rueda o lastre** en la reunión de líderes (recomendado: reimprimir). Bloquea el D
-   definitivo.
-2. **Pesar el modelo completo**, con batería, electrónica, cableado y sensores nuevos montados.
-3. **Ensayo 0** en piso duro, en cuanto haya superficie y rampa. Es el de mayor valor por esfuerzo.
-4. **Cablear el ADS1115 y el ACS712** ([instrumentacion.md](instrumentacion.md)) y calibrar.
-5. **Verificar V1** con osciloscopio.
-6. **Ensayo A** en los cuatro motores, después A', B y C.
-7. **D0** en piso duro.
-8. **Reimprimir ruedas** cuando Mecánica confirme el diámetro real y el modelo esté pesado. Medirlas
-   con calibre y recalcular λ con el valor medido. **No mandar a imprimir antes.**
+1. Arreglar lo que apareció en arena: piñón del motor 4 y caída de tensión
+   ([resultados-ensayos.md](resultados-ensayos.md) §1.6).
+2. **Ensayo A** en los cuatro motores.
+3. **Ensayo 0**, Ensayo CM y Ensayo C, ya con 10,0 kg.
+4. Ensayo A' y D0.
+5. Ensayo D.
 
-El orden completo del subsistema, con costos y dependencias, está en el
+El orden completo del subsistema está en el
 [contexto maestro](../../00-contexto/00-contexto-maestro.md) §7.

@@ -1,7 +1,7 @@
 ---
 titulo: Drivers BTS7960 del modelo a escala
 estado: vigente
-fecha: 2026-11-15
+fecha: 2026-12-26
 fuente: pcb-modelo-escala.md, sección drivers-bts7960; reunión de laboratorio del 8-oct-2026
 ---
 
@@ -10,10 +10,12 @@ fuente: pcb-modelo-escala.md, sección drivers-bts7960; reunión de laboratorio 
 Validado (8-oct-2026): **los cuatro canales de la placa para los puentes H funcionan.** Se probaron
 con un módulo BTS7960 y un motor conectados directo. De los módulos BTS7960, **uno no funcionó**: la
 falla es del módulo, no de la PCB, porque todos los canales de la placa andan. **Al 15-nov-2026 ese
-módulo quedó en condiciones**, y los cuatro motores andan con sus encoders desde
+módulo quedó en condiciones:** venía de fábrica con un pin mal soldado, y se resoldó. Los cuatro
+motores andan con sus encoders desde
 [Motores_Teclado.ino](../40-firmware/Motores_Teclado/Motores_Teclado.ino).
-Los drivers todavía no están montados en el modelo ni numerados, así que el módulo que falló no
-tiene número de driver asignado: conviene marcarlo físicamente.
+Numeración por rueda fijada el 15-nov (1 = FR, 2 = FL, 3 = RL, 4 = RR), en
+[40-firmware/mapa-gpio.md](../40-firmware/mapa-gpio.md). Los drivers todavía no están montados en el
+modelo.
 
 ### Interfaz
 
@@ -85,12 +87,12 @@ ahí no sea crítico, para que los tres canales queden con la misma convención.
   está fuera de la especificación nominal del módulo. Conviene verificar la conmutación en todo el
   rango de ciclo de trabajo, no solo en un punto.
 - **Los pines IS quedan sin usar.** Consecuencia: no hay medición de corriente por rueda desde la
-  placa, solo la total (más la rueda del ACS712, ver
-  [sensado-corriente.md](sensado-corriente.md)). **En revisión desde el 27-sep:** con el ADS1115
-  sobra un canal. Propuesta: no usarlo como canal de medición en esta campaña (la relación de IS
+  placa, solo la total (ver
+  [sensado-corriente.md](sensado-corriente.md)). **En revisión desde el 27-sep:** en el ADS1115
+  sobran dos canales, AIN2 y AIN3. Propuesta: no usarlo como canal de medición en esta campaña (la relación de IS
   tiene mucha dispersión, a menos de ~1 A la domina el error de cero, y con PWM también necesita la
-  corrección por D), y a lo sumo cablear un canal experimental en la rueda del ACS712 para medir su
-  relación real. Si en falla IS entrega varios mA, sobre 1 k supera los 3,3 V del ADS: resistencia de
+  corrección por D), y a lo sumo cablear un canal experimental en una rueda y medir su relación
+  real contra el multímetro en serie con ese motor. Si en falla IS entrega varios mA, sobre 1 k supera los 3,3 V del ADS: resistencia de
   carga ≤ 680 Ω y 10 k en serie. Valores a confirmar en la hoja de datos. Si la relación resulta
   estable, un segundo ADS1115 (0x49) daría las cuatro ruedas.
 - **No hay pull-down en las 8 líneas PWM.** Dependen del pull-down interno del BTS7960 durante el
@@ -102,6 +104,12 @@ ahí no sea crítico, para que los tres canales queden con la misma convención.
   inductancia de ese cable (del orden de 1 uH/m) domina a frecuencias de conmutación. **Cada
   BTS7960 necesita su propio desacople físicamente en el módulo**: 2 x 470 uF / 25 V / 105 °C de
   bajo ESR más 100 nF cerámico en los bornes. Es hardware fuera de la PCB pero es parte del diseño.
+  **Al 15-nov no está montado en ninguno de los cuatro módulos.** Hasta entonces, los picos de
+  conmutación los absorbe C2 a través de 60-100 cm de cable: conviene montarlo antes de cargar los
+  motores en serio (Ensayo A' y D0).
+- **Capacitores en los motores.** 3 × 100 nF cerámicos por motor (uno entre bornes y uno de cada
+  borne a la carcasa), para bajar el ruido de escobillas que vuelve por el cable. **No soldados al
+  15-nov.** Los Dupont de fábrica de los motores ya se reemplazaron.
 
 ---
 

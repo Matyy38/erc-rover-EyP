@@ -1,14 +1,14 @@
 ---
 titulo: Conflictos abiertos con Mecánica
 estado: vigente
-fecha: 2026-09-27
-fuente: 00-contexto-maestro.md §4 + requisitos-motor-rover-real.md (conflicto μ/pendiente)
+fecha: 2026-12-26
+fuente: 00-contexto-maestro.md §4 + requisitos-motor-rover-real.md (conflicto μ/pendiente); respuestas de Mecánica del 11-dic-2026 (plan de ensayos rev. 3.0)
 ---
 
 # Conflictos abiertos
 
-Los tres puntos que hoy bloquean decisiones. Ninguno se resuelve escribiendo: se resuelven midiendo
-o preguntando.
+Quedan **dos: el 2 (μ contra 30°) y el 3 (torque pedido contra techo de tracción)**. El 1 se cerró el
+11-dic-2026. La numeración se mantiene porque otros archivos la citan.
 
 > **Resuelto (16-sep): qué mide el TMCS1126.** Hubo una contradicción entre documentos. Vale
 > `pcb-modelo-escala`: el sensor mide **solo la rama de tracción**. La afirmación de
@@ -18,37 +18,28 @@ o preguntando.
 > real en
 > [sensado-corriente.md](../20-modelo-escala/20-electronica/sensado-corriente.md).
 
+## Respuestas de Mecánica (11-dic-2026)
+
+| Pregunta | Respuesta | Firmeza |
+|---|---|---|
+| Diámetro de rueda del rover real | 300 mm; la del modelo, 150 mm, misma forma | **cerrado** |
+| ¿Los 30° son sostenidos? | Sí, pendiente sostenida | **cerrado** |
+| Masa del rover final | 40 a 50 kg | estimada: motores y baterías sin elegir |
+| Brazo real | Sin datos. El del modelo pesa ~0,8 kg y está incompleto | abierto |
+| Perforador (*drilling*) | Sin diseño. Va atrás, del lado opuesto al brazo | abierto |
+| Centro de masa | El del modelo, a 15 cm del piso. El del rover final, sin diseñar | abierto |
+| Torque umbral | Sin respuesta. Electrónica propone una definición en el [plan de ensayos](../20-modelo-escala/50-ensayos/plan-de-ensayos.md) | a confirmar |
+
 ---
 
-## 1. Diámetro de rueda del rover real — tres valores en circulación
+## 1. Diámetro de rueda del rover real — cerrado: 300 mm
 
-| Fuente | Diámetro |
-|---|---|
-| Hoja 1 de cálculos de Mecánica | 0,35 m |
-| Hoja 2 de cálculos de Mecánica | 0,28 m |
-| Informe mecánico jul-2026 | 0,30 m (declarado definitivo) |
+Circulaban 0,28 m (hoja 2), 0,30 m (informe jul-2026) y 0,35 m (hoja 1). **Vale 0,30 m.**
 
-El torque escala lineal con R y la velocidad angular inversamente: entre 0,28 y 0,35 hay ~20% de
-diferencia en ambos requisitos. **Todos los cálculos del subsistema de potencia deben rehacerse con
-el diámetro final una vez confirmado.**
-
-Cada valor arrastra su propio par de cálculos en los documentos de Mecánica: la hoja 1 calculó ω y T
-con R = 0,175 m, y la hoja 2 con R = 0,14 m. No es que haya un cálculo con tres resultados, son tres
-cálculos consistentes cada uno con su hipótesis.
-
-**Consecuencia sobre el modelo:** λ se define por el cociente de diámetros de rueda. Con los tres
-valores el diámetro correcto del modelo cambia; la tabla de equivalencias está en
-[10-metodologia-similitud.md](../20-modelo-escala/10-metodologia-similitud.md) §3.
-
-**Actualización (27-sep-2026):** las ruedas actuales del modelo miden **150 mm**, no 102. Con 5,5 kg
-eso deja la presión de contacto entre 48 y 75 % de la correcta según el diámetro real: error del lado
-inseguro. Hay que decidir entre reimprimir ruedas (recomendado) o lastrar a 7,4–11,5 kg, y las dos
-opciones dependen de este mismo dato. Ver
-[10-metodologia-similitud.md](../20-modelo-escala/10-metodologia-similitud.md) §0.
-
-**Estado: pendiente de consulta a Mecánica.** Bloquea la reimpresión de ruedas. No mandar a imprimir
-antes de tener la respuesta: son 26 mm de diferencia entre extremos y la impresión no es gratis en
-tiempo.
+- λ = 150 / 300 = **0,5**. Ver [10-metodologia-similitud.md](../20-modelo-escala/10-metodologia-similitud.md).
+- Las ruedas de 150 mm del modelo tienen el diámetro correcto. Lo que se ajusta es la masa.
+- Las hojas 1 y 2 de Mecánica siguen calculadas con R = 0,175 y 0,14 m: **falta rehacerlas con
+  R = 0,15 m** (conflicto 3).
 
 ---
 
@@ -59,57 +50,66 @@ que topea la pendiente trepable en arctan(0,4) ≈ 21,8°.
 
 Es estructural, no un error de cuenta: más torque de motor no lo resuelve.
 
-Mientras no se responda, el requisito de 11–17 N·m se toma como válido, pero el límite sin deslizar
-del informe (5,214 N·m) queda inconsistente con él. Es el mismo choque que aparece en el conflicto 3,
-visto desde la hoja de Mecánica en lugar de desde el techo de tracción.
+**Desde el 11-dic pesa más que antes:** al ser los 30° sostenidos, ya no se pueden pasar con inercia.
+O el μ real llega a 0,577, o el requisito de 30° no se cumple con ningún motor.
+
+Además, 0,577 es el promedio de las cuatro ruedas. En subida las delanteras pierden carga: con el
+mismo torque en las cuatro, a 30° necesitarían μ ≈ 0,91 (reparto de carga en
+[10-metodologia-similitud.md](../20-modelo-escala/10-metodologia-similitud.md) §6).
 
 **Se cierra empíricamente y gratis:** ensayo de ángulo de deslizamiento con el modelo. Se sube la
-rampa hasta que patina, y μ = tan(θ_deslizamiento). El coeficiente es adimensional: no escala, no
+rampa hasta que desliza, y μ = tan(θ_deslizamiento). El coeficiente es adimensional: no escala, no
 tiene λ, no tiene error de extrapolación. El valor medido en el modelo es directamente el del rover
-real, con la condición de que rueda y superficie sean del mismo material.
+real, con la condición de que rueda y superficie sean del mismo material. Hoy la única superficie
+disponible es una tabla de madera: sirve para el método, no para dar el μ de la competencia.
 
-Es el ensayo de mayor valor por unidad de esfuerzo de todo el programa. Además vuelve la pregunta a
-Mecánica mucho más fácil de responder: en vez de pedirles un número que quizá no midieron, se les
-lleva uno medido para que lo confirmen o lo discutan.
-
-Procedimiento en
-[50-ensayos/plan-de-ensayos.md](../20-modelo-escala/50-ensayos/plan-de-ensayos.md).
+**Estado: abierto, sin medir.** Las corridas en arena de diciembre no lo cierran: ver
+[resultados-ensayos.md](../20-modelo-escala/50-ensayos/resultados-ensayos.md) §1.5. Procedimiento en
+[plan-de-ensayos.md](../20-modelo-escala/50-ensayos/plan-de-ensayos.md) (Ensayo 0).
 
 ---
 
-## 3. Requisito de torque inconsistente con el techo de tracción
+## 3. Torque pedido contra techo de tracción
 
-Los requisitos vigentes de Mecánica piden 11–17 N·m nominales por rueda. El techo de tracción en la
-peor pendiente sostenible, calculado en
-[presupuesto-corriente.md](../10-rover-final/20-potencia/presupuesto-corriente.md), es menos de la
-mitad. Están en dos órdenes distintos de la misma magnitud.
+Mecánica pide 11–17 N·m nominales por rueda, para trepar un obstáculo (hoja 2, con R = 0,14 m y 40 kg).
 
-La lectura correcta: los 11–17 N·m son de trepado de obstáculo (evento de segundos, torque alto y
-velocidad baja) y el techo de tracción es el continuo sostenible. No son el mismo requisito y no deben
-dimensionar la misma cosa. Ver
-[20-potencia/presupuesto-corriente.md](../10-rover-final/20-potencia/presupuesto-corriente.md).
+**Cambió la lectura.** Hasta diciembre el continuo parecía menos de la mitad de lo pedido (5,1 N·m),
+porque se calculaba con μ = 0,4. Con 30° sostenidos el continuo sube a 7,4–9,2 N·m de promedio por
+rueda, y a 10–12,6 N·m en las traseras si el torque se reparte según la carga. Los dos requisitos
+ahora se tocan.
 
-El requisito completo, con la nota del cálculo corregido de potencia, está en
-[10-locomocion/requisitos-motor.md](../10-rover-final/10-locomocion/requisitos-motor.md).
+Siguen siendo cosas distintas y se dimensionan por separado:
+
+| Requisito | Régimen | Qué define |
+|---|---|---|
+| 30° sostenidos | continuo, minutos | torque nominal y térmica del motor, corriente continua de la PDB |
+| Trepado de obstáculo | segundos, velocidad baja | torque máximo del motor y corriente pico |
+
+El techo no desapareció: ese continuo solo se puede transmitir si el conflicto 2 se resuelve a favor.
+Con μ = 0,4 el motor grande sobra, porque la rueda patina antes.
+
+**Se cierra** cuando Mecánica rehaga su hoja con R = 0,15 m y 40 a 50 kg, y con el Ensayo D. El
+requisito está en [requisitos-motor.md](../10-rover-final/10-locomocion/requisitos-motor.md) y la
+cuenta de corriente en
+[presupuesto-corriente.md](../10-rover-final/20-potencia/presupuesto-corriente.md).
 
 ---
 
 ## 4. Consulta pendiente a Mecánica
 
-Los tres conflictos se responden con las mismas personas. Conviene una sola consulta y no tres
-mensajes sueltos:
+Lista única: los demás archivos enlazan acá.
 
-1. **¿Cuál es el diámetro de rueda definitivo?** Hay 0,28, 0,30 y 0,35 m circulando en tres
-   documentos distintos. Afecta todos los cálculos de torque del subsistema y el diámetro de las
-   ruedas del modelo a escala.
-2. **¿Cuál es el μ real, medido o asumido, para el terreno de la competencia?** Con μ = 0,4 la
-   pendiente trepable topea en 21,8°, no en 30°.
-3. **¿Los 30° son una pendiente sostenida o un obstáculo puntual?** Si es puntual se supera con
-   inercia y el criterio de no deslizamiento no aplica igual, lo que cambia el requisito de continuo.
+| # | Pregunta | Para qué |
+|---|---|---|
+| 1 | Rehacer la hoja de torque con R = 0,15 m y 40 a 50 kg, separando pendiente sostenida de obstáculo | Conflicto 3 |
+| 2 | ¿Qué velocidad se pide subiendo 30°? Los cálculos suponen 1 m/s | Potencia y corriente: bajan en proporción |
+| 3 | ¿El μ = 0,4 está medido o asumido, y para qué terreno? | Conflicto 2 |
+| 4 | ¿Hay una superficie más parecida al terreno de la ERC que la madera para el Ensayo 0? | Que el μ medido valga para la competencia |
+| 5 | ¿Los 47 y 29 cm son la distancia entre ejes y la trocha del modelo? A escala dan 94 y 58 cm, y el chasis declarado es de 0,8 × 0,4 m | Reparto de carga y vuelco |
+| 6 | Ancho de la rueda real (la del modelo debería medir la mitad) | Que el hundimiento en arena sea comparable |
+| 7 | Masa y centro de masa del brazo real; masa y posición del perforador | Lastre representativo |
+| 8 | Altura del centro de masa y distancia entre ejes del rover real | Torque de las ruedas traseras en 30° |
+| 9 | ¿Aceptan la definición de torque umbral propuesta en el plan de ensayos? | Criterio del Ensayo D |
+| 10 | NEMA 23 de dirección: modelo o corriente por fase, reducción hasta la rueda, y si entra un imán o un final de carrera en el eje de salida | Driver de dirección: [electronica-direccion.md](../10-rover-final/20-potencia/electronica-direccion.md) |
 
-Conviene hacer primero el ensayo de ángulo de deslizamiento (conflicto 2) y llevar ese número a la
-consulta.
-
-A esas tres preguntas se suman los pedidos de los ensayos (decisión de rueda o lastre, material de la
-rueda, superficie, rampa, anclaje, lecho de arena, definición de torque umbral), listados en
-[plan-de-ensayos.md](../20-modelo-escala/50-ensayos/plan-de-ensayos.md) y en el docx del plan rev. 2.0.
+Conviene hacer primero el Ensayo 0 y llevar ese número junto con las preguntas 3 y 4.

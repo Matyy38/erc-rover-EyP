@@ -1,7 +1,7 @@
 ---
 titulo: Especificación de la PCB del modelo
 estado: vigente
-fecha: 2026-10-21
+fecha: 2026-11-15
 fuente: pcb-modelo-escala.md, sección especificacion
 ---
 
@@ -58,7 +58,8 @@ cambiar rápido. El costo es la inductancia del cableado, que se compensa con el
 
 - Dimensiones de la placa (no constan en el esquemático).
 - Número de capas y espesor.
-- Valores de F2 a F6.
+- ~~Valores de F2 a F6.~~ F3..F6: 5 A colocados (tipo F o T a asentar, V14). F2: el X50 montado se
+  reemplaza por un PTC de 3 A (V13). Detalle en [bom.md](bom.md).
 - ~~Definir si el conector de batería sigue siendo Phoenix o pasa a XT60 (ver V4).~~ Resuelto el
   8-oct-2026: cable de silicona soldado a la placa. Calibres en [mapa-conectores.md](mapa-conectores.md).
 

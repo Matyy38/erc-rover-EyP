@@ -1,35 +1,35 @@
 ---
 titulo: Instrumentación de ensayos del modelo a escala
 estado: vigente
-fecha: 2026-11-15
-fuente: metodologia-modelo-escala-y-presupuesto-pdb.md §2, §3.3, §3.4 y riesgos de medición de §5; decisiones del 27-sep-2026 (ADS1115 comprado, ACS712 a bordo)
+fecha: 2026-12-26
+fuente: metodologia-modelo-escala-y-presupuesto-pdb.md §2, §3.3, §3.4 y riesgos de medición de §5; decisiones del 27-sep-2026 (ADS1115 comprado, ACS712 a bordo); plan de ensayos rev. 3.0 (11-dic-2026) y mediciones de dic-2026
 ---
 
 # Instrumentación de ensayos
 
-**El sensor de corriente por motor no es necesario para la extrapolación.** El sensor general
-alcanza, siempre que la calibración y el ensayo se hagan con la misma cadena de medición: el error de
-ganancia se cancela solo. Desde el 27-sep se suma un **ACS712 a bordo en una rueda**, no porque haga
-falta un sensor por motor, sino como respaldo y para validar la corrección por ciclo de trabajo
-(ver abajo).
+**El sensor de corriente por motor no es necesario para la extrapolación.** Alcanza con el sensor
+general (TMCS), corregido por ciclo de trabajo, y con un multímetro como referencia común: con él se
+mide K en el Ensayo A y contra él se comprobó el TMCS.
 
-El montaje del sensor de a bordo, qué mide exactamente y el cableado del ACS712 están en
+El ACS712 en la pata de una rueda, sumado el 27-sep como respaldo, está **descartado por ahora**
+(dic-2026): se quemó en noviembre y el multímetro en serie cubre el Ensayo A'.
+
+El montaje del sensor de a bordo, qué mide exactamente y el diseño del ACS712 están en
 [20-electronica/sensado-corriente.md](../20-electronica/sensado-corriente.md).
 
 ---
 
-## Cadena adoptada (27-sep-2026)
+## Cadena adoptada (27-sep-2026, actualizada al 26-dic)
 
 Todo se lee por I2C con un solo ADS1115 a bordo. No hay instrumento externo con un segundo
 microcontrolador.
 
 | Instrumento | Dónde | Qué mide | Rol |
 |---|---|---|---|
-| TMCS1126B4 (placa) | entre relé y fusibles de drivers | corriente de batería de los 4 drivers | canal principal del Ensayo D |
-| ACS712-30A (a bordo) | pata de motor de **una rueda delantera**, entre driver y motor | corriente real de ese motor, con signo | respaldo; misma cadena en A y D; valida la corrección por D |
-| ADS1115 (a bordo) | fijo a la placa, cables soldados (8-oct); mismo bus I2C que el MPU6050 | convierte ambos sensores a 16 bits | reemplaza al ADC del ESP32 |
+| TMCS1126B4 (placa) | entre relé y fusibles de drivers | corriente de batería de los 4 drivers | canal principal del Ensayo D. **Andando, con tara:** ~20 mA contra el tester (10-dic) |
+| ADS1115 (a bordo) | fijo a la placa, cables soldados (8-oct); mismo bus I2C que el MPU6050 | convierte el TMCS y V_bat a 16 bits | reemplaza al ADC del ESP32 |
 | Balanza de gancho | entre modelo y anclaje | fuerza de tracción | método primario en piso duro. **La presta la facultad** |
-| Multímetro 10 A | en serie, en banco | referencia | calibración |
+| Multímetro 10 A | en serie con el motor (Ensayos A, A' y B) | corriente real del motor | referencia; comprueba la corrección por D |
 | Brazo + balanza de cocina | eje de salida | torque en bloqueo | Ensayo A |
 
 **Canales del ADS1115** (dirección 0x48; el MPU6050 está en 0x68). Asignación real desde el
@@ -38,35 +38,33 @@ microcontrolador.
 | Canal | Señal | PGA | Resolución |
 |---|---|---|---|
 | AIN0 | Vout_CS del TMCS (el mismo nodo que IO33) | ±4,096 V | 1,25 mA por cuenta |
-| AIN1 | V_bat: nodo del divisor 10 k / 2,2 k (el mismo que IO32). Reemplaza al ACS712 del diseño | ±4,096 V | 0,69 mV de batería por cuenta |
-| AIN2 | a confirmar | — | — |
-| AIN3 | a confirmar | — | — |
+| AIN1 | V_bat: nodo del divisor 10 k / 2,2 k (el mismo que IO32), cableado directo, sin resistencia serie: la de 10 k del divisor ya limita la corriente. Reemplaza al ACS712 del diseño | ±4,096 V | 0,69 mV de batería por cuenta |
+| AIN2 | libre | — | — |
+| AIN3 | libre. Uso posible, sin decidir: VREF del TMCS, para restarle el error de referencia. Ver [sensado-corriente](../20-electronica/sensado-corriente.md) | — | — |
+
+Conversión de AIN1, corregida contra el multímetro (dic): V_bat = AIN1 × 5,545 − 0,33 V.
 
 > **Cambio del 13-nov-2026.** AIN1 pasó a leer V_bat, para comparar el ADC del ESP32 contra el
-> ADS1115 sobre la misma tensión y detectar falta de linealidad. **El ACS712 se quemó (al 15-nov)**
-> y se evalúa reemplazarlo; AIN2 y AIN3 quedan libres hasta decidirlo. El TMCS quedó cableado a AIN0
-> y a IO33, sin probar. AIN0 pasó de ±2,048 V a ±4,096 V: con ±2,048 V satura a unos
-> −4 A de regeneración (salida por encima de 2,048 V), que aparece justo en las pruebas de inversión y
-> de frenado. A 1,25 mA por cuenta sigue sobrando para medir en amperes. AIN1 necesita ±4,096 V: con
+> ADS1115 sobre la misma tensión y detectar falta de linealidad. **Resultado (dic):** el ADC del ESP32
+> da mucho error y no se usa, ni por IO33 ni por IO32. AIN0 pasó de ±2,048 V a ±4,096 V: con
+> ±2,048 V satura a unos −4 A de regeneración (salida por encima de 2,048 V), que aparece justo en las
+> pruebas de inversión y de frenado. A 1,25 mA por cuenta sigue sobrando para medir en amperes. AIN1 necesita ±4,096 V: con
 > la batería cargada (14,4 V) el nodo llega a 2,6 V.
 >
 > Diseño original, superado: AIN0 TMCS a ±2,048 V; AIN1 ACS712 con 10 k en serie; AIN2 alimentación
 > del ACS712 dividida por 2; AIN3 reservado para el IS del BTS7960 de esa rueda.
 
 - **ADS1115 a 3,3 V.** A 5 V no reconoce el alto de 3,3 V del ESP32. Ninguna entrada puede pasar de
-  3,3 V: el ACS712 (cero en 2,5 V, 66 mV/A) en la pata de un motor va de 2,14 a 2,86 V con ±5,5 A.
-  El límite estaría en +12 A.
-- **Muestreo:** 860 muestras/s de a una conversión. Alternando AIN0 y AIN1 sale bastante menos de
-  la mitad por canal, porque con el I2C a 100 kHz cada lectura suma ~1 ms de transferencia. Para los picos de arranque se usa el
-  ADC del ESP32 (IO33 a 1 kHz) y el ADS para los valores de régimen. Cada
-  conversión integra ~1,2 ms (unos 23 períodos de PWM a 20 kHz): el ADS1115 promedia la modulación
-  por sí solo, cosa que el ADC del ESP32 no hace.
+  3,3 V.
+- **Muestreo:** 128 muestras/s, de a una conversión, como lo configuran los sketches. Cada conversión
+  integra 7,8 ms, unos 39 períodos del PWM de 5 kHz: el ADS1115 promedia la modulación por sí solo,
+  cosa que el ADC del ESP32 no hace. `Rover_Ensayos` guarda una fila cada 40 ms, con la corriente
+  medida en cada fila.
+- **Qué se sacrifica: los picos cortos no se ven.** A 25 filas por segundo y 7,8 ms de promedio, un
+  arranque de pocos ms sale recortado. Para régimen, que es lo que pide la extrapolación, alcanza.
+  Subir a 860 muestras/s es un cambio de firmware, con menos promedio por lectura (unos 6 períodos de
+  PWM a 5 kHz).
 - **Sin GPIO libre para ALERT/RDY:** se lee por sondeo.
-- **Por qué el ACS712 va en la pata de un motor y no en la entrada de batería:** en la pata mide la
-  corriente que produce torque, sin corrección por D, y puede quedar en la misma posición en el
-  Ensayo A y en el D. En la entrada de batería daría respaldo del total y, restando el TMCS, el
-  consumo de servos (útil para V3), pero con el mismo sesgo por D que el TMCS: no lo validaría.
-- **Delantera** porque en subida las delanteras pierden carga normal y deslizan primero.
 
 ### Corrección por ciclo de trabajo
 
@@ -78,7 +76,8 @@ $$I_{TMCS} \approx \sum_i D_i \cdot I_{motor,i} \quad\Rightarrow\quad \bar I_{mo
 
 Sin corregir, con D ≈ 0,9 hay ~10 % de sesgo, y **no se cancela con K**, porque K se mide en
 continua pura. El firmware registra el D comandado de cada rueda en cada muestra. El Ensayo A'
-confirma la corrección contra el ACS712.
+comprueba la corrección contra el multímetro en serie con el motor. La cuenta necesita el mismo D en
+las cuatro ruedas: el lazo de velocidad va apagado.
 
 > **Corrección (27-sep-2026).** La versión anterior de este archivo decía que en el Ensayo D "el
 > total dividido cuatro es el promedio, que es lo que pide la extrapolación". Es el promedio de la
@@ -89,8 +88,9 @@ confirma la corrección contra el ACS712.
 El Ensayo A alimenta el motor desde la fuente de banco entre 1 y 8 V. Con esa tensión en el bus no
 arrancan ni el LM2596 ni la bobina del relé: el TMCS no ve el motor. El TMCS se calibra aparte, con
 carga resistiva a tensión nominal contra el multímetro. El argumento de cancelación del error de
-ganancia (2.2) aplica entonces **al ACS712**, que sí está en la cadena del A y del D. Para el TMCS,
-la trazabilidad pasa por el multímetro, que es la misma referencia con la que se mide K.
+ganancia (2.2) solo aplicaría a un sensor en la pata del motor, presente en el A y en el D, y hoy no
+hay ninguno. Para el TMCS, la trazabilidad pasa por el multímetro, que es la misma referencia con la
+que se mide K. El 10-dic dio ~20 mA de diferencia: alcanza.
 
 ---
 
@@ -98,16 +98,21 @@ la trazabilidad pasa por el multímetro, que es la misma referencia con la que s
 
 ### 2.1 Qué necesita realmente cada ensayo
 
-| Ensayo | Qué mide | ¿Alcanza el sensor general? | Por qué |
+| Ensayo | Qué mide | ¿Con qué se mide? | Por qué |
 |---|---|---|---|
-| A (constante K) | corriente de un motor bloqueado | sí | se ensaya de a un motor, en continua pura, sin modulación |
-| B (verificación por fcem) | corriente en vacío | sí | también de a un motor |
+| A (constante K) | corriente de un motor bloqueado | multímetro en serie | se ensaya de a un motor, en continua pura, fuera de la placa |
+| A' (corrección por D) | corriente de un motor bloqueado, con PWM | multímetro en serie y TMCS | compara I_TMCS / D contra la corriente real |
+| B (verificación por fcem) | corriente en vacío | multímetro en serie | también de a un motor |
 | C (encoder) | no usa corriente | — | — |
-| D (tracción) | corriente de los cuatro | sí, con la rama aislada | el total dividido cuatro es el promedio de corriente **de batería**; dividido además por D da el de motor, que es lo que pide la extrapolación |
+| D (tracción) | corriente de los cuatro | TMCS | el total dividido cuatro es el promedio de corriente **de batería**; dividido además por D da el de motor, que es lo que pide la extrapolación |
 
 El sensor por motor nunca fue necesario para la calibración: en el Ensayo A no hay otro motor conectado.
 
 ### 2.2 El argumento fuerte: el error de ganancia se cancela
+
+> **Hoy no aplica de forma directa:** pide el mismo sensor en el Ensayo A y en el D, y ese era el
+> ACS712. Sin él, el error de ganancia del TMCS (chico de fábrica, aunque el grado de precisión no se
+> registró) y el del multímetro entran en la cuenta. Queda por si se retoma un sensor en la pata del motor.
 
 En el Ensayo A, K sale como la pendiente de torque contra corriente, donde la corriente es **lo que lee la cadena de medición**, no la corriente verdadera. Si el sensor tiene 4% de error de ganancia, K sale con 4% de error en sentido contrario. En el Ensayo D se convierte corriente a torque con esa misma K, leyendo con el mismo sensor: los dos errores se cancelan exactamente.
 
@@ -133,7 +138,7 @@ El TMCS1126 entrega tensión analógica. Leerlo con el conversor interno del ESP
 
 ### 2.4 Verificar el fondo de escala
 
-Con 100 mV/A y alimentación de 3,3 V con referencia en la mitad, el rango lineal queda en ±15,5 A. El bloqueo simultáneo de los cuatro motores son 22 A: **el sensor satura ahí**. Para los ensayos no molesta (se trabaja a 2,6 A), pero implica que no sirve para caracterizar el bloqueo ni como base de protección por sobrecorriente.
+Con 100 mV/A y alimentación de 3,3 V con referencia en la mitad, el rango lineal queda en ±15,5 A. El bloqueo simultáneo de los cuatro motores son 22 A: **el sensor satura ahí**. Para los ensayos no molesta: a 30° en piso duro los cuatro motores suman 7 a 8,6 A (10 a 12,5 kg), y el mayor valor registrado en arena fue de 10,1 A. Pero implica que no sirve para caracterizar el bloqueo ni como base de protección por sobrecorriente.
 
 Según la hoja de datos (SBOSAF3D, rev. mayo 2026, en
 [20-electronica/tmcs1126-datasheet.pdf](../20-electronica/tmcs1126-datasheet.pdf)), la familia va de
@@ -151,9 +156,9 @@ cambia nada práctico, porque la calibración contra multímetro absorbe el erro
 | Pinza amperométrica de continua | 40 a 70 | diagnosticar un motor sin desarmar | útil, no imprescindible |
 | Shunt 0,1 Ω + osciloscopio | ya disponible | ver la forma de onda real bajo modulación | mejor diagnóstico, solo banco |
 | Sensor por motor (ACS758, INA226) | 15 | corriente individual continua | no necesario |
-| ACS712-30A en una rueda | 0 (ya disponible) | respaldo y validación de la corrección por D | **adoptado** (ver arriba) |
+| ACS712-30A en una rueda | a reponer | respaldo y validación de la corrección por D | **descartado por ahora (dic)**: se quemó en noviembre y lo cubre el multímetro en el Ensayo A' |
 
-Jugada eficiente: durante el Ensayo A, multímetro en serie leyendo en simultáneo con el ACS712. Se obtienen dos cosas en la misma sesión: la constante K, y la calibración del ACS712 contra una referencia. (La versión anterior decía "con el sensor de a bordo": el TMCS no puede estar en el Ensayo A, ver arriba.)
+Durante el Ensayo A, anotar el multímetro en serie y la lectura de la fuente a la vez: si difieren, se detecta en el momento. El TMCS no puede estar en ese ensayo, ver arriba.
 
 ### 2.6 Alternativa sin corriente: tiro en barra
 
@@ -190,7 +195,7 @@ $$F_{compactación} \approx \frac{T_{corriente}}{R} - F_{barra} - m\,g\,\sin\the
 > razones que lo justifican por sí mismas, abajo, siguen todas en pie.
 >
 > **Decisión (27-sep-2026): no se construye por ahora.** Se adoptó la alternativa barata (ADS1115 a
-> bordo) y el ACS712 también va a bordo, leído por el mismo ADS1115. Si el D0 muestra muestras
+> bordo). Si el D0 muestra muestras
 > perdidas o degradación del lazo de control, se retoma esta sección.
 
 ### 3.3 Por qué el instrumento externo es buena idea más allá de la limitación
@@ -238,7 +243,7 @@ instrumento externo completo.
 
 ## Riesgos de medición
 
-- **El sensor satura en bloqueo** (22 A contra ±16 A de fondo de escala). No sirve como protección
+- **El sensor satura en bloqueo** (22 A contra ±15,5 A de rango lineal). No sirve como protección
   por sobrecorriente. Son dos funciones distintas y el sensor solo cubre una.
 - **El ensayo de arena necesita repetibilidad del terreno.** El estado de compactación de la arena
   varía más entre corridas que cualquier error de instrumentación: rastrillar y nivelar con el mismo

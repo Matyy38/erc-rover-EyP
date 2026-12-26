@@ -1,7 +1,7 @@
 ---
 titulo: Dirección swerve y riel de servos
 estado: vigente
-fecha: 2026-11-15
+fecha: 2026-12-17
 fuente: pcb-modelo-escala.md, sección direccion-swerve-servos; reunión de laboratorio del 8-oct-2026
 ---
 
@@ -21,14 +21,15 @@ y Servo4 (IO12) van directo, con pull-down de 10 k. El razonamiento completo est
 [40-firmware/mapa-gpio.md](../40-firmware/mapa-gpio.md); el pinout con huella y corriente, en
 [30-pcb/mapa-conectores.md](../30-pcb/mapa-conectores.md).
 
-Igual que con los drivers: la asociación servo N <-> rueda no está en el esquemático y hay que
-fijarla.
+La asociación servo N ↔ rueda no está en el esquemático. **Quedó fijada el 15-nov:** servo 1 = FR,
+2 = FL, 3 = RL, 4 = RR, la misma numeración que los drivers. Tabla completa en
+[40-firmware/mapa-gpio.md](../40-firmware/mapa-gpio.md).
 
 ### Margen del riel de servos (V3)
 
 > **Mitigado por hardware el 8-oct-2026 (opción 6 de la tabla de abajo).** Los servos tienen ahora su
-> propio LM2596 en 7,2 V, conectado con **corte y puente en la placa**. U2 quedó en 5 V y alimenta
-> solo al ESP32. F2 sigue en serie con el riel de servos. Un bloqueo de los cuatro servos ahora hunde
+> propio LM2596 (medido en ~7,15 V), conectado con **corte y puente en la placa**. U2 alimenta solo
+> al ESP32 (5,4 V desde el Schottky del 15-nov). F2 sigue en serie con el riel de servos. Un bloqueo de los cuatro servos ahora hunde
 > solo su propio riel; el ESP32 queda del otro lado. **V3 sigue abierto** hasta confirmar en los
 > ensayos que no hay reinicios por brownout. El análisis de abajo describe la situación previa y
 > sigue valiendo para el riel de servos: con un convertidor de 3 A, cuatro servos trabados lo hunden
@@ -42,25 +43,35 @@ fijarla.
 
 | Dato | Valor |
 |---|---|
-| Servos | 4, alimentados a 7,2 V según la nota del esquemático |
-| Corriente de bloqueo por servo | 2,5 A (el PDF cita MG996R; confirmar el modelo real) |
+| Servos | 4 × **MG996R** (confirmado el 15-nov). Riel medido en **~7,15 V** (rango del MG996R: 4,8 a 7,2 V) |
+| Corriente de bloqueo por servo | 2,5 A |
 | Demanda con los 4 bloqueados | 10 A |
 | Demanda con los 4 moviéndose sin carga | 2 a 3,6 A |
-| Capacidad del LM2596 (módulo comercial) | 3 A de pico nominal, 1,5 a 2 A continuos reales sin disipador. Desde el 8-oct es un LM2596 dedicado |
+| Capacidad del LM2596 (módulo comercial) | 3 A de pico nominal, 1,5 a 2 A continuos reales sin disipador. Desde el 8-oct es un LM2596 dedicado, el mismo módulo de 3 A que U2 |
+
+> **Riesgo que queda después de cambiar F2.** Con el PTC de 3 A, el límite del riel pasa a ser el
+> propio LM2596: 1,5 a 2 A continuos contra 2 a 3,6 A de los cuatro servos moviéndose juntos. Si en
+> el barrido nuevo los servos siguen perdiendo fuerza con F2 frío, mirar la salida del LM2596
+> (tensión y temperatura) antes de culpar al PTC. La rampa de consigna y el arranque escalonado bajan
+> ese pico sin tocar hardware.
 | Reserva local | C1 = 1000 uF |
 
 Cuánto aguanta el capacitor: para 10 A y aceptando 0,5 V de caída, `dt = C·dV/I = 1000u x 0,5 / 10`
 = 50 microsegundos. O sea, sirve para los flancos de conmutación, no para sostener un bloqueo.
 
-Como el ESP32 se alimenta del **mismo** nodo (pin 19, VIN, aguas arriba del PTC), en el caso de
-bloqueo simultáneo el riel podría hundirse lo suficiente como para que el AMS1117 se quede sin
-margen de caída (necesita del orden de 1,1 a 1,3 V por encima de 3,3 V) y el ESP32 se resetee. El
-PTC no lo evita: actúa en segundos, el brownout en milisegundos.
+> **Situación previa al 8-oct, ya no vigente.** Cuando un solo LM2596 alimentaba al ESP32 (pin 19,
+> VIN) y a los servos, un bloqueo simultáneo podía hundir ese nodo hasta dejar al AMS1117 sin margen
+> de caída (necesita del orden de 1,1 a 1,3 V por encima de 3,3 V) y resetear el ESP32. El PTC no lo
+> evitaba: actúa en segundos, el brownout en milisegundos. **Hoy el ESP32 y los servos tienen
+> convertidores separados**: U2 en 5,4 V para el ESP32 y un LM2596 propio en 7,15 V para los servos.
+> Lo único que comparten es el nodo A, que es la batería directa.
 
-**Ensayo que lo define:** trabar los cuatro servos a mano (o contra tope mecánico) con el
-osciloscopio en el riel de 5V/7,2V y en 3V3, y ver cuánto cae y si el ESP32 sobrevive. Sumar un shunt
-de 0,1 Ω en serie con el riel de servos (el TMCS1126 no lo ve) y repetir con arranque simultáneo
-contra escalonado. Ese ensayo convierte esto de hipótesis en dato.
+**Ensayo que cierra V3 (decidido al 15-nov):** el mismo barrido de los 4 servos, con el PTC de 3 A
+ya colocado, registrando la causa de cada reinicio del ESP32. El barrido del 13-nov **no** sirve
+para cerrarlo: con F2 de ~0,5 A el riel de servos nunca llegó a pedir corriente alta. Si aparecen
+reinicios por brownout: trabar los cuatro servos con el osciloscopio en el riel de servos y en 3V3,
+y sumar un shunt de 0,1 Ω en serie con el riel de servos (el TMCS1126 no lo ve), con arranque
+simultáneo contra escalonado.
 
 ### Mitigaciones
 
@@ -141,6 +152,22 @@ cerca del disparo; con 5 A, no protege contra dos servos trabados.
 
 **El valor de F2 no está definido en el esquemático.** La huella asignada es de varistor de disco de
 9 mm: un PTC radial entra físicamente, pero conviene corregir la huella para que el BOM no confunda.
+
+### Histéresis al volver a rumbo 0 (17-dic-2026)
+
+Con `Rover_Swerve_Circular`, el mismo pulso deja la rueda en dos posiciones distintas según el lado
+de llegada. Si vuelve de un rumbo de la derecha (el servo baja hacia 90°), queda recta. Si vuelve de
+uno de la izquierda (el servo sube hacia 90°), queda corta, un poco hacia la izquierda. El firmware
+manda el mismo duty (4915) en los dos casos, así que la causa está en la mecánica: la banda muerta
+del MG996R (5 µs ≈ 0,45°, según la hoja de datos), el juego de sus engranajes y el del acople (1° a
+3°, valor empírico), y el rozamiento del neumático. La alineación se había hecho llegando desde la
+derecha, y por eso el error solo se ve del otro lado.
+
+**Mitigación en el firmware (17-dic):** al ir a rumbo 0 con el servo subiendo, el destino se corre
+`COMPENSACION_LLEGADA_GRADOS` = 1° del servo. Es un valor fijo, no medido. Queda pendiente medir la
+histéresis real: llegar a rumbo 0 diez veces desde 45 y diez desde 315, con las ruedas en el suelo y
+también en el aire, para separar el aporte del rozamiento. Si supera unos 3°, hay que cambiar el
+acople o el servo.
 
 ### Estado en el arranque
 

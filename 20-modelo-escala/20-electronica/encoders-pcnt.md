@@ -71,11 +71,14 @@ manejar el desborde, la medición de velocidad se rompe silenciosamente.
 
 ### Pendientes
 
-- Repetir la prueba en los cuatro canales, no solo en el que ya se validó.
+- ~~Repetir la prueba en los cuatro canales~~: hecho, los cuatro andan (al 15-nov). Falta el conteo
+  de diez vueltas a mano del Ensayo C para validar la cuenta exacta.
 - Confirmar midiendo el consumo de los cuatro encoders a 3,3 V. La hoja da como máximo 10 mA por
   encoder, o sea ≤ 40 mA en total (entra directo en el presupuesto del AMS1117).
 - Definir el sentido positivo de cuenta de cada rueda y dejarlo escrito (las dos ruedas de un lado
-  giran al revés que las del otro para avanzar).
+  giran al revés que las del otro para avanzar). Los signos que tienen los sketches (FR +1, FL −1,
+  RL −1, RR +1) son supuestos, no medidos. La rueda de cada encoder ya está fijada: ver
+  [40-firmware/mapa-gpio.md](../40-firmware/mapa-gpio.md).
 - Cablear A/B como par trenzado con su propio GND de retorno, lejos de los cables de motor.
 
 ---

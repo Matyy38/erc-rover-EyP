@@ -77,13 +77,15 @@ superadas, incluidas las fuentes originales de la migración.
 | Por qué se descartó algo | `00-contexto/04-decisiones-descartadas.md` |
 | Qué motor necesita el rover final | `10-rover-final/10-locomocion/requisitos-motor.md` |
 | Cuánta corriente va a consumir el rover | `10-rover-final/20-potencia/presupuesto-corriente.md` |
+| Driver de dirección (NEMA 23), SERVO57D, TMC5160, CAN | `10-rover-final/20-potencia/electronica-direccion.md` |
 | Escala del modelo, λ, extrapolación | `20-modelo-escala/10-metodologia-similitud.md` |
 | Qué GPIO hace qué | `20-modelo-escala/40-firmware/mapa-gpio.md` |
 | **Escribir o modificar código (leer antes, siempre)** | `20-modelo-escala/40-firmware/reglas-de-codigo.md` |
 | Un conector, un pinout | `20-modelo-escala/30-pcb/mapa-conectores.md` |
 | Un componente de la placa | `20-modelo-escala/30-pcb/bom.md` |
 | Qué falta medir en la placa | `20-modelo-escala/30-pcb/pendientes-de-verificacion.md` |
-| Cómo se mide el torque | `20-modelo-escala/50-ensayos/` |
+| Cómo se mide el torque | `20-modelo-escala/50-ensayos/plan-de-ensayos.md` |
+| Qué dieron los ensayos | `20-modelo-escala/50-ensayos/resultados-ensayos.md` |
 
 ## Reglas de trabajo sobre el repo
 
@@ -105,9 +107,12 @@ superadas, incluidas las fuentes originales de la migración.
 - No propongas más torque de motor para resolver un problema de tracción. Si el suelo no lo
   transmite, el motor no ayuda.
 - No asumas que un dato de una hoja de Mecánica es definitivo si el maestro lo lista como conflicto.
-  Hoy son tres: diámetro de rueda, μ real, y si los 30° son sostenidos o puntuales.
+  Hoy son dos: μ contra la pendiente de 30° sostenidos, y torque pedido contra techo de tracción.
+  Las hojas de torque de Mecánica siguen hechas con otra rueda y otra masa.
 - **El sensor TMCS1126 mide solo la rama de tracción**, no el total de la PDB. Si encontrás en
   `90-archivo/` un análisis que dice lo contrario, está superado. El Ensayo D es válido con el sensor
   de a bordo.
-- No mandes a imprimir ruedas del modelo hasta que Mecánica confirme el diámetro del rover real.
-  Entre 0,28 y 0,35 m hay 26 mm de diferencia en la rueda del modelo.
+- **La escala del modelo está cerrada: λ = 0,5** (rueda de 150 mm contra 300 mm del rover real). No
+  propongas cambiar el diámetro de las ruedas: lo que se ajusta es la masa, con lastre. Si encontrás
+  λ = 0,371 o 5,5 kg, está superado.
+- No uses los resultados preliminares de arena como valor de diseño: son un piso.

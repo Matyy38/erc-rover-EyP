@@ -1,7 +1,7 @@
 ---
 titulo: Mapa de GPIO del ESP32 y arranque seguro
 estado: vigente
-fecha: 2026-10-26
+fecha: 2026-11-15
 fuente: pcb-modelo-escala.md, sección arquitectura-electrica (extraído)
 ---
 
@@ -46,7 +46,7 @@ número de pin.
 | IO22 | 36 | SCL | I2C hardware: ídem | sin pull-up en la placa |
 | IO23 | 37 | L_PWM_4 | PWM driver 4 | **pull-up agregado** (27-sep, valor a asentar), para V1 |
 | 3V3 | 1 | +3,3 V | alimentación | C15 100u + C11 1u |
-| EXT_5V | 19 | +5V | alimentación (VIN). Con la corrección del 23-oct, detrás de un Schottky desde U2 (planificado) | C9 100u + C10 1u |
+| EXT_5V | 19 | +5V | alimentación (VIN). Detrás de un Schottky desde U2 (colocado al 15-nov; U2 en 5,4 V, VIN ~5,1 V) | C9 100u + C10 1u |
 | GND | 14, 32, 38 | GND | — | — |
 | EN | 2 | sin conexión | marcado no-connect | — |
 | SD0..SD3, CMD, CLK | 16-18, 20-22 | sin conexión | flash interna, marcados no-connect | correcto |
@@ -56,6 +56,19 @@ número de pin.
 (por ejemplo leer el pin OC del sensor de corriente) requiere sacar algo o agregar un expansor I2C.
 Por eso el ADS1115 (27-sep) se lee por sondeo, sin su línea ALERT/RDY, y cuelga del mismo bus I2C
 que el MPU6050. Desde el 8-oct está fijo a la placa con cables soldados al bus, sin pasar por J3.
+
+## Correspondencia por rueda
+
+Fijada el 15-nov-2026. Antes no estaba asentada en ningún lado: el esquemático numera los drivers y
+los servos 1..4 y nombra los encoders por rueda, sin relacionarlos. **Falta reflejarla en el
+firmware** (`Motores_Teclado.ino` todavía dice que no está fijada y nombra los canales por driver) **y rotular el mazo.**
+
+| N | Rueda | Driver (señal / potencia / fusible) | PWM R / L | Servo (conector / pin) | Encoder (conector / A, B) |
+|---|---|---|---|---|---|
+| 1 | FR | J10 / J6 / F5 | IO25 / IO26 | J12 / IO0 vía U4 | J9 / IO36, IO39 |
+| 2 | FL | J11 / J4 / F3 | IO27 / IO14 | J14 / IO2 | J16 / IO34, IO35 |
+| 3 | RL | J15 / J5 / F4 | IO13 / IO4 | J13 / IO15 vía U5 | J18 / IO16, IO17 |
+| 4 | RR | J19 / J7 / F6 | IO5 vía U1 / IO23 | J17 / IO12 | J8 / IO18, IO19 |
 
 ## Estrategia de arranque seguro
 

@@ -12,7 +12,7 @@
   confirma con esta misma prueba:
     AIN0  TMCS1126B4      ~1,65 V   100 mV/A; con corriente de tracción la tensión BAJA
     AIN1  ACS712-30A      ~2,5 V    mitad de su alimentación; 66 mV/A, con signo
-    AIN2  5 V del ACS / 2 ~2,5 V    si da otra cosa, revisar el regulador del ACS712
+    AIN2  5 V del ACS / 2 ~2,5 V    si da otra cosa, revisar el riel de 5 V del buck
     AIN3  libre           cualquier valor: una entrada al aire flota, es normal
 
   Rango: ±4,096 V en los cuatro canales, 125 uV por cuenta (1,25 mA por cuenta en el TMCS).
