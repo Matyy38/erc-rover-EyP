@@ -155,7 +155,7 @@ cerca del disparo; con 5 A, no protege contra dos servos trabados.
 
 ### Histéresis al volver a rumbo 0 (17-dic-2026)
 
-Con `Rover_Swerve_Circular`, el mismo pulso deja la rueda en dos posiciones distintas según el lado
+Visto el 17-dic, y compensado también en `Rover_Ensayos_Lazo`: el mismo pulso deja la rueda en dos posiciones distintas según el lado
 de llegada. Si vuelve de un rumbo de la derecha (el servo baja hacia 90°), queda recta. Si vuelve de
 uno de la izquierda (el servo sube hacia 90°), queda corta, un poco hacia la izquierda. El firmware
 manda el mismo duty (4915) en los dos casos, así que la causa está en la mecánica: la banda muerta

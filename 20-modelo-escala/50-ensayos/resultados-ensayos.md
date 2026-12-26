@@ -17,7 +17,9 @@ No son el Ensayo D: no hubo balanza de gancho, ni referencia en piso duro, ni la
 [plan-de-ensayos.md](plan-de-ensayos.md).
 
 Versión para Mecánica, con las columnas del CSV explicadas y los tres archivos adjuntos:
-[Ensayos_Arena_Preliminares_para_Mecanica.pdf](../../Claude%20outputs/Ensayos_Arena_Preliminares_para_Mecanica.pdf).
+[Ensayos_Arena_Preliminares_para_Mecanica.pdf](../../pdf/Ensayos_Arena_Preliminares_para_Mecanica.pdf).
+Planilla con los datos, gráficos y cuentas con fórmulas:
+[Ensayos_Arena_Modelo_Rover.xlsx](../../pdf/Ensayos_Arena_Modelo_Rover.xlsx).
 
 ### 1.1 Condiciones
 

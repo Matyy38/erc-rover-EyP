@@ -80,12 +80,14 @@ superadas, incluidas las fuentes originales de la migración.
 | Driver de dirección (NEMA 23), SERVO57D, TMC5160, CAN | `10-rover-final/20-potencia/electronica-direccion.md` |
 | Escala del modelo, λ, extrapolación | `20-modelo-escala/10-metodologia-similitud.md` |
 | Qué GPIO hace qué | `20-modelo-escala/40-firmware/mapa-gpio.md` |
+| Qué es cada sketch, cuál es el vigente | `20-modelo-escala/40-firmware/README.md` |
 | **Escribir o modificar código (leer antes, siempre)** | `20-modelo-escala/40-firmware/reglas-de-codigo.md` |
 | Un conector, un pinout | `20-modelo-escala/30-pcb/mapa-conectores.md` |
 | Un componente de la placa | `20-modelo-escala/30-pcb/bom.md` |
 | Qué falta medir en la placa | `20-modelo-escala/30-pcb/pendientes-de-verificacion.md` |
 | Cómo se mide el torque | `20-modelo-escala/50-ensayos/plan-de-ensayos.md` |
 | Qué dieron los ensayos | `20-modelo-escala/50-ensayos/resultados-ensayos.md` |
+| Informes en PDF y planillas (los nuevos se guardan ahí) | `pdf/` |
 
 ## Reglas de trabajo sobre el repo
 

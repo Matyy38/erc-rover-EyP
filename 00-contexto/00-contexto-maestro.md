@@ -170,6 +170,7 @@ arena. Detalle en [00-estado-actual.md](../20-modelo-escala/00-estado-actual.md)
 | `20-modelo-escala/` | Escala, electrónica, PCB, firmware, ensayos |
 | `30-componentes/` | Ficha por componente y enlaces a hojas de datos |
 | `40-proveedores-costos/` | Proveedores y costos de importación |
+| `pdf/` | Informes, guías y planillas para leer o imprimir. Si no coinciden con los `.md`, mandan los `.md` |
 | `90-archivo/` | Versiones superadas y ramas muertas. **No usar como fuente** |
 
 Índice archivo por archivo y convenciones en el [README del repo](../README.md).

@@ -48,8 +48,7 @@ rover-erc/
 │   │   ├── direccion-swerve-servos.md
 │   │   ├── sensado-corriente.md
 │   │   ├── protecciones-desacople.md
-│   │   ├── tmcs1126-datasheet.pdf
-│   │   └── PCNT_ESP32_Guia_Rover.pdf
+│   │   └── tmcs1126-datasheet.pdf
 │   ├── 30-pcb/
 │   │   ├── especificacion.md
 │   │   ├── decisiones-layout.md
@@ -57,17 +56,11 @@ rover-erc/
 │   │   ├── bom.md
 │   │   └── pendientes-de-verificacion.md
 │   ├── 40-firmware/
+│   │   ├── README.md               (qué es cada sketch)
 │   │   ├── mapa-gpio.md
 │   │   ├── reglas-de-codigo.md
-│   │   ├── Rover_Ensayos/
-│   │   ├── Rover_Ensayos_Lazo/
-│   │   ├── Rover_Swerve_Circular/
-│   │   ├── Motores_Teclado/
-│   │   ├── pcnt/
-│   │   ├── test-ads1115/
-│   │   ├── test-mpu6050/
-│   │   ├── mpu6050_simple/
-│   │   └── (otros sketches: ver la tabla de abajo)
+│   │   ├── Rover_Ensayos_Lazo/     (el vigente)
+│   │   └── (los demás sketches: ver su README)
 │   └── 50-ensayos/
 │       ├── instrumentacion.md
 │       ├── plan-de-ensayos.md
@@ -82,6 +75,7 @@ rover-erc/
 │   ├── plan-de-ensayos-rev2.md
 │   ├── migracion-2026-09-16.md
 │   └── fuentes-originales/
+├── pdf/                    (informes, guías y planilla de ensayos)
 ├── audiovisual-presentacion/
 └── pcb_V1/
 ```
@@ -124,7 +118,6 @@ rover-erc/
 | [20-electronica/sensado-corriente.md](20-modelo-escala/20-electronica/sensado-corriente.md) | TMCS1126B4: qué mide, rango, acondicionamiento, umbral de OC (V9) y calibración. ACS712, descartado por ahora. |
 | [20-electronica/protecciones-desacople.md](20-modelo-escala/20-electronica/protecciones-desacople.md) | Capas de protección, polaridad inversa (V2), TVS (V5, V6), inrush del relé (V7). |
 | [20-electronica/tmcs1126-datasheet.pdf](20-modelo-escala/20-electronica/tmcs1126-datasheet.pdf) | Hoja de datos del TMCS1126 (SBOSAF3D). |
-| [20-electronica/PCNT_ESP32_Guia_Rover.pdf](20-modelo-escala/20-electronica/PCNT_ESP32_Guia_Rover.pdf) | Guía de uso del periférico PCNT del ESP32 para los encoders. |
 | [30-pcb/especificacion.md](20-modelo-escala/30-pcb/especificacion.md) | Datos generales, corrientes de diseño y anchos de pista. |
 | [30-pcb/decisiones-layout.md](20-modelo-escala/30-pcb/decisiones-layout.md) | Masas en estrella, ruteo del TMCS1126, potencia, analógico y mecánica. |
 | [30-pcb/mapa-conectores.md](20-modelo-escala/30-pcb/mapa-conectores.md) | Tabla completa de J1 a J19, calibre y fusible del cable soldado en J1 y J4..J7, y convenciones de cableado. |
@@ -132,15 +125,8 @@ rover-erc/
 | [30-pcb/pendientes-de-verificacion.md](20-modelo-escala/30-pcb/pendientes-de-verificacion.md) | Los catorce puntos V1 a V14, cómo se confirma cada uno y dónde se discute. |
 | [40-firmware/mapa-gpio.md](20-modelo-escala/40-firmware/mapa-gpio.md) | **Fuente única de verdad del pinout**, con la estrategia de arranque seguro. |
 | [40-firmware/reglas-de-codigo.md](20-modelo-escala/40-firmware/reglas-de-codigo.md) | **Reglas para todo código nuevo o modificado**: comentado, simple, sin sobreingeniería, para nivel Arduino básico, modular y fácil de diagnosticar. |
-| [40-firmware/Rover_Ensayos/](20-modelo-escala/40-firmware/Rover_Ensayos/Rover_Ensayos.ino) | **Firmware de los ensayos** (dic): manejo por WiFi, encoders, inclinación, corriente, registro a CSV y rampa lenta. |
-| [40-firmware/Rover_Ensayos_Lazo/](20-modelo-escala/40-firmware/Rover_Ensayos_Lazo/Rover_Ensayos_Lazo.ino) | El anterior más lazo de velocidad por rueda, apagado al encender. En los ensayos de torque va apagado. |
-| [40-firmware/Rover_Swerve_Circular/](20-modelo-escala/40-firmware/Rover_Swerve_Circular/Rover_Swerve_Circular.ino) | Manejo por WiFi sin lo de ensayos: rumbo por selector circular, giro en marcha, 4WS y alineación de servos. |
-| [40-firmware/test-ads1115/](20-modelo-escala/40-firmware/test-ads1115/test-ads1115.ino) | Prueba simple del ADS1115: escaneo I2C y tensión de los cuatro canales cada 0,5 s. |
-| [40-firmware/test-mpu6050/](20-modelo-escala/40-firmware/test-mpu6050/test-mpu6050.ino) | Prueba del MPU6050: escaneo I2C, prueba estática con pasa / no pasa, ángulos a 100 Hz. |
-| [40-firmware/mpu6050_simple/](20-modelo-escala/40-firmware/mpu6050_simple/mpu6050_simple.ino) | Prueba mínima del MPU6050; es la que anda en la placa (al 15-nov). |
-| [40-firmware/Motores_Teclado/](20-modelo-escala/40-firmware/Motores_Teclado/Motores_Teclado.ino) | Los 4 BTS7960 desde el monitor serie, con telemetría de los 4 encoders por PCNT. Es con la que se validaron los motores (al 15-nov). |
-| [40-firmware/pcnt/](20-modelo-escala/40-firmware/pcnt/) | Ejemplos del periférico PCNT, de interrupciones a cuatro ruedas (Ej0 a Ej5). |
-| Otros en `40-firmware/` | **Versiones previas del manejo por WiFi:** `Rover_WebControl`, `Rover_Swerve8`, `Rover_Swerve8_Memoria`. **Pruebas sueltas:** `Motores_Adelante` (4 motores a PWM fijo), `Servos_Teclado` y `Test_Servos-20261203T214720Z-1-001` (servos), `leer-corriente-vbat-ads1115` y `leer-corriente-vbat-esp32` (comparación de los dos ADC), `Test_Motors`, `mpu6050_prueba`, `prueba1_acs`. Se dejan como están. |
+| [40-firmware/README.md](20-modelo-escala/40-firmware/README.md) | **Qué es cada sketch**, cuál usar, con qué cuidado y cuáles se descontinuaron. |
+| [40-firmware/Rover_Ensayos_Lazo/](20-modelo-escala/40-firmware/Rover_Ensayos_Lazo/Rover_Ensayos_Lazo.ino) | **El sketch vigente:** manejo por WiFi, ensayos, registro a CSV y lazo de velocidad. |
 | [50-ensayos/instrumentacion.md](20-modelo-escala/50-ensayos/instrumentacion.md) | Cadena de medición, tiro en barra, instrumento externo y riesgos de medición. |
 | [50-ensayos/plan-de-ensayos.md](20-modelo-escala/50-ensayos/plan-de-ensayos.md) | Plan vigente (rev. 3.0): secuencia, criterios de aprobación, firmware y próximos pasos. |
 | [50-ensayos/resultados-ensayos.md](20-modelo-escala/50-ensayos/resultados-ensayos.md) | Resultados medidos. Ensayos preliminares en arena (dic-2026): torque por tramo, estimación para el rover real, fallas observadas y qué repetir. |
@@ -162,6 +148,13 @@ rover-erc/
 
 | Archivo | Qué tiene |
 |---|---|
+| [pdf/Ensayos_Arena_Modelo_Rover.xlsx](pdf/Ensayos_Arena_Modelo_Rover.xlsx) | Planilla de las tres corridas en arena: datos completos, gráficos y cuentas con fórmulas hasta el torque del rover real. |
+| [pdf/Ensayos_Arena_Preliminares_para_Mecanica.pdf](pdf/Ensayos_Arena_Preliminares_para_Mecanica.pdf) | Cómo leer esas corridas, para Mecánica. |
+| [pdf/Ensayos_Traccion_Modelo_ERC_rev3.pdf](pdf/Ensayos_Traccion_Modelo_ERC_rev3.pdf) | Plan de ensayos rev. 3.0 para imprimir, con planillas de registro. |
+| [pdf/PCNT_ESP32_Guia_Rover.pdf](pdf/PCNT_ESP32_Guia_Rover.pdf) | Guía de uso del periférico PCNT del ESP32 para los encoders. |
+| [pdf/guia-ingreso-EyP-2026-09.pdf](pdf/guia-ingreso-EyP-2026-09.pdf) | La guía de ingreso de abajo, en PDF. |
+| [pdf/guia-labo-EyP-2026-10.pdf](pdf/guia-labo-EyP-2026-10.pdf) | Fichas de tareas de laboratorio, al 26-oct-2026. |
+| [pdf/resumen-pcb-modelo-2026-10.pdf](pdf/resumen-pcb-modelo-2026-10.pdf) | La placa en 15 minutos, al 26-oct-2026. |
 | [audiovisual-presentacion/guia-ingreso-EyP-2026-09.docx](audiovisual-presentacion/guia-ingreso-EyP-2026-09.docx) | Guía de ingreso: resumen del repo para ponerse al día. Corte al 28-sep-2026; si no coincide con el repo, manda el repo. |
 | [audiovisual-presentacion/presentacion-ingreso-EyP-2026-09.pptx](audiovisual-presentacion/presentacion-ingreso-EyP-2026-09.pptx) | Presentación de ingreso al subsistema. |
 | [pcb_V1/](pcb_V1/) | Proyecto de KiCad de la placa del modelo, para descargar. El análisis está en `20-modelo-escala/`. |

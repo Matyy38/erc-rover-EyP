@@ -11,7 +11,7 @@ fuente: pcb-modelo-escala.md, sección encoders-pcnt
 PCNT.** Código de banco: [Motores_Teclado.ino](../40-firmware/Motores_Teclado/Motores_Teclado.ino)
 (los 4 BTS7960 desde el monitor serie con telemetría de los 4 encoders) y los ejemplos de
 [40-firmware/pcnt/](../40-firmware/pcnt/). Guía de uso del PCNT para el rover en
-[PCNT_ESP32_Guia_Rover.pdf](PCNT_ESP32_Guia_Rover.pdf).
+[PCNT_ESP32_Guia_Rover.pdf](../../pdf/PCNT_ESP32_Guia_Rover.pdf).
 
 ### Interfaz física
 

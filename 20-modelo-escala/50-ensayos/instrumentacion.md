@@ -58,7 +58,7 @@ Conversión de AIN1, corregida contra el multímetro (dic): V_bat = AIN1 × 5,54
   3,3 V.
 - **Muestreo:** 128 muestras/s, de a una conversión, como lo configuran los sketches. Cada conversión
   integra 7,8 ms, unos 39 períodos del PWM de 5 kHz: el ADS1115 promedia la modulación por sí solo,
-  cosa que el ADC del ESP32 no hace. `Rover_Ensayos` guarda una fila cada 40 ms, con la corriente
+  cosa que el ADC del ESP32 no hace. `Rover_Ensayos_Lazo` guarda una fila cada 40 ms, con la corriente
   medida en cada fila.
 - **Qué se sacrifica: los picos cortos no se ven.** A 25 filas por segundo y 7,8 ms de promedio, un
   arranque de pocos ms sale recortado. Para régimen, que es lo que pide la extrapolación, alcanza.

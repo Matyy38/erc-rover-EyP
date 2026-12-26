@@ -13,7 +13,7 @@ moverse en arena. Se mide en el modelo y se pasa al rover real con λ = 0,5:
 $$T_{real} = 8\cdot T_{duro} + 4\cdot(T_{arena} - T_{duro})$$
 
 **Versión para imprimir, con planillas de registro:**
-[Ensayos_Traccion_Modelo_ERC_rev3.pdf](../../Claude%20outputs/Ensayos_Traccion_Modelo_ERC_rev3.pdf).
+[Ensayos_Traccion_Modelo_ERC_rev3.pdf](../../pdf/Ensayos_Traccion_Modelo_ERC_rev3.pdf).
 Si el PDF y este archivo no coinciden, **manda este archivo**. Reemplaza al
 [plan rev. 2.0](../../90-archivo/plan-de-ensayos-rev2.md).
 
@@ -54,18 +54,22 @@ térmico continuo. Batería en reposo ≥ 12,6 V al empezar cada serie.
 
 ## Firmware
 
-| Sketch | Usarlo para | Cuidado |
-|---|---|---|
-| `Rover_Ensayos` | todos los ensayos del plan | el signo de las rpm no está corregido: la rueda 1 cuenta al revés |
-| `Rover_Ensayos_Lazo` | lo mismo, **con el lazo apagado** (así arranca) | corrige el signo de rpm y cuentas: no comparar sus CSV directo con los de `Rover_Ensayos` |
+**Se usa `Rover_Ensayos_Lazo`, con el lazo apagado** (así arranca). `Rover_Ensayos` queda de respaldo.
+Las diferencias entre los dos están en el [README de firmware](../40-firmware/README.md).
+
+> **Cuidado: con `Rover_Ensayos_Lazo` la rampa lenta no frena sola.** Cuando patinan todas las ruedas
+> solo pone la marca 2 y sigue subiendo hasta el objetivo. Una persona tiene que apretar **PARAR**; si
+> no, las ruedas siguen patinando o los motores quedan trabados con corriente alta. **El PDF para
+> imprimir dice que frena sola: eso vale solo para `Rover_Ensayos`.**
 
 **El lazo de velocidad va apagado en los ensayos de torque.** Con lazo, cada rueda tiene su propio D y
 la cuenta I_motor = I_TMCS / D deja de ser exacta, porque necesita el mismo D en las cuatro. En el CSV,
 usar solo las filas con `estado_Imotor` = `D_IGUAL`.
 
-Los dos sketches registran una fila cada 40 ms en RAM, hasta 60 s, y se bajan por WiFi. **La RAM se
-borra al apagar.** La rampa lenta sube el duty ~2 % por segundo, marca 1 cuando patina la primera
-rueda (más de 5 rpm), marca 2 cuando patinan todas, y frena. Solo con el rover anclado.
+El sketch registra una fila cada 40 ms en RAM, hasta 60 s, y se baja por WiFi. **La RAM se borra al
+apagar.** Con el lazo apagado, la rampa lenta sube el duty ~2 % por segundo hasta el objetivo que se
+escribe en la página, marca 1 cuando patina la primera rueda (más de 5 rpm) y marca 2 cuando patinan
+todas. Para el tiro en barra, solo con el rover anclado.
 
 ---
 
@@ -184,7 +188,8 @@ lenta sube el PWM hasta que patina.
 
 1. Soga paralela al piso y alineada con el rover. Rumbo 0, tara, CERO ENCODERS.
 2. Filmar juntas la balanza y la página.
-3. RAMPA LENTA. Cuando frena, parar el registro y bajar el CSV.
+3. RAMPA LENTA, con el lazo apagado. Cuando patinan las cuatro ruedas, apretar PARAR: no frena sola.
+   Después parar el registro y bajar el CSV.
 4. Tres corridas por masa (10,0 y 12,5 kg).
 
 **Torque umbral (definición propuesta, a confirmar con Mecánica):** se informan dos puntos, cuando

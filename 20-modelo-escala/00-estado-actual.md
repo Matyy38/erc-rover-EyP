@@ -147,8 +147,8 @@ Sin novedades: medición de rieles con osciloscopio, V1 y revisión de los LM259
 | Tema | Resultado | Tipo |
 |---|---|---|
 | ESP32 | la placa volvió a andar con un ESP32 en el zócalo. Modelo y origen sin registrar | componente reemplazado |
-| Manejo por WiFi | `Rover_Swerve_Circular` (10 y 17-dic): rumbo por selector circular, giro en marcha, 4WS, alineación por servo guardada en memoria | firmware |
-| Firmware de ensayo | `Rover_Ensayos` (11-dic): encoders, inclinación, registro a CSV y rampa lenta. `Rover_Ensayos_Lazo` (22-dic) suma lazo de velocidad por rueda, apagado al encender | firmware |
+| Manejo por WiFi | rumbo por selector circular, giro en marcha, 4WS, alineación por servo guardada en memoria. Hoy está en `Rover_Ensayos_Lazo`; las versiones anteriores se borraron | firmware |
+| Firmware de ensayo | **`Rover_Ensayos_Lazo` (22-dic) es el vigente y anda bien:** encoders, inclinación, registro a CSV, rampa lenta y lazo de velocidad por rueda, apagado al encender. `Rover_Ensayos` queda de respaldo. Detalle en el [README de firmware](40-firmware/README.md) | firmware |
 | TMCS1126 | leído por ADS1115 con tara; ~20 mA contra el tester (10-dic) | validación |
 | Tensión de batería | AIN1 × 5,545 − 0,33 V, corregida contra el multímetro | calibración |
 | PWM de motores | 5 kHz en los sketches de rover; los documentos de sensado suponían 20 kHz | configuración |
