@@ -151,6 +151,7 @@ rover-erc/
 | [pdf/Ensayos_Arena_Modelo_Rover.xlsx](pdf/Ensayos_Arena_Modelo_Rover.xlsx) | Planilla de las tres corridas en arena: datos completos, gráficos y cuentas con fórmulas hasta el torque del rover real. |
 | [pdf/Ensayos_Arena_Preliminares_para_Mecanica.pdf](pdf/Ensayos_Arena_Preliminares_para_Mecanica.pdf) | Cómo leer esas corridas, para Mecánica. |
 | [pdf/Ensayos_Traccion_Modelo_ERC_rev3.pdf](pdf/Ensayos_Traccion_Modelo_ERC_rev3.pdf) | Plan de ensayos rev. 3.0 para imprimir, con planillas de registro. |
+| [pdf/Masa_Rueda_y_Dientes_Modelo_para_Mecanica.pdf](pdf/Masa_Rueda_y_Dientes_Modelo_para_Mecanica.pdf) | Con qué masa ensayar, por qué la deformación de la rueda coincide a 10–12,5 kg y cómo trasladar los dientes a la rueda final. Para Mecánica. |
 | [pdf/PCNT_ESP32_Guia_Rover.pdf](pdf/PCNT_ESP32_Guia_Rover.pdf) | Guía de uso del periférico PCNT del ESP32 para los encoders. |
 | [pdf/guia-ingreso-EyP-2026-09.pdf](pdf/guia-ingreso-EyP-2026-09.pdf) | La guía de ingreso de abajo, en PDF. |
 | [pdf/guia-labo-EyP-2026-10.pdf](pdf/guia-labo-EyP-2026-10.pdf) | Fichas de tareas de laboratorio, al 26-oct-2026. |
