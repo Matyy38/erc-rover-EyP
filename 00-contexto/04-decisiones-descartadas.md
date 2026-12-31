@@ -1,7 +1,7 @@
 ---
 titulo: Decisiones descartadas
 estado: vigente
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: consolidado de los cuatro documentos (contexto maestro, pcb-modelo-escala, metodologia-modelo-escala, requisitos-motor); plan de ensayos rev. 3.0 (11-dic-2026)
 ---
 
@@ -26,6 +26,7 @@ razón.
 | Reducción 1/49 | 98% del torque nominal en continuo, sin margen térmico |
 | λ = 0,34 / 4,6 kg y λ = 0,371 / 5,5 kg | Superados: salían de la masa estimada del modelo. Pesado da 8,2 kg sin brazo y 9,0 kg con brazo (dic), y λ quedó en 0,5 por las ruedas (11-dic) |
 | Reimprimir las ruedas del modelo a 104–130 mm | Era para un modelo de 5,5 kg. Con la rueda real en 300 mm, las de 150 mm son las correctas |
+| Segunda condición de ensayo con el modelo a 5–6,25 kg (masa × λ³) | La rueda se aplastaría la mitad que la real y el rebote no quedaría a escala. Con 10 a 12,5 kg se cumplen los dos, en arena y en piso rígido. Además el modelo pesa 8,2 kg sin brazo ni lastre. Ver [metodología](../20-modelo-escala/10-metodologia-similitud.md) §10 |
 | INA226 | No cubre el pico de 5,5 A; no se consiguen módulos de más de 5 A en Argentina |
 | ACS712-30A como sensor de placa | Reemplazado por TMCS1126B4 (Hall aislado). **27-sep: vuelve con otro rol**, como segundo sensor a bordo en la pata de motor de una rueda, leído por ADS1115: respaldo y validación de la corrección por ciclo de trabajo. **Dic: descartado también en ese rol, por ahora.** Se quemó en noviembre y el multímetro en serie cubre el Ensayo A'. Se sacrifica la comparación continua en marcha |
 | Sensor de corriente por motor | El error de ganancia se cancela con un solo sensor |

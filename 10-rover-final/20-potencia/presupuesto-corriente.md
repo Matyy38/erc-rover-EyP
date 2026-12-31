@@ -1,7 +1,7 @@
 ---
 titulo: Presupuesto de corriente de la PDB — rover real
 estado: vigente
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: metodologia-modelo-escala-y-presupuesto-pdb.md §1; respuestas de Mecánica del 11-dic-2026 (30° sostenidos, 40 a 50 kg, rueda de 0,30 m)
 ---
 
@@ -25,7 +25,7 @@ ninguna relación con los del motor chico.
 | Paso | De dónde sale | Resultado |
 |---|---|---|
 | 1 | Ensayo D en piso duro y arena | T_duro y T_arena del modelo |
-| 2 | Reconstrucción con dos exponentes | torque por rueda del rover real (N·m) |
+| 2 | Reconstrucción con dos factores: 8 para el peso y 4 a 6,3 para la arena ([metodología](../../20-modelo-escala/10-metodologia-similitud.md) §11) | torque por rueda del rover real (N·m) |
 | 3 | T × ω_real (6,667 rad/s) | potencia mecánica por rueda (W) |
 | 4 | Hoja de datos del motor elegido | corriente por motor (A) |
 | 5 | Suma + ciclo de trabajo | presupuesto de corriente de la PDB |
@@ -107,7 +107,7 @@ después μ no alcanza; la alternativa es quedarse corto en el requisito que Mec
 - **Velocidad en pendiente.** Nadie pidió 1 m/s subiendo 30°. Si alcanza con 0,5 m/s, potencia y
   corriente de bus bajan a la mitad; la corriente de motor no baja.
 - **Rendimiento 0,55.** Es supuesto. Sale de la hoja de datos del motor que se elija.
-- **Arena.** No está incluida. Con el dato preliminar (7 a 9 N·m a ~25° y 40 kg) serían 14 a 18 A,
+- **Arena.** No está incluida. Con el dato preliminar (7 a 10 N·m a ~25° y 40 kg) serían 14 a 20 A,
   y es un piso.
 - **Reparto entre motores.** El promedio por motor es 3,7 a 4,6 A de bus. Una trasera a 30° puede
   llevar ~1,37 veces eso: hasta ~6,4 A.

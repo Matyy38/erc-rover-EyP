@@ -1,8 +1,8 @@
 ---
 titulo: Plan de ensayos del modelo a escala
 estado: vigente
-fecha: 2026-12-26
-fuente: plan de ensayos rev. 3.0 (11-dic-2026), más lo aprendido en las corridas de arena del 26-dic-2026
+fecha: 2026-12-30
+fuente: plan de ensayos rev. 3.0 (11-dic-2026), más lo aprendido en las corridas de arena del 26-dic-2026 y la consulta de Mecánica del 30-dic-2026 (rueda, dientes y factor de arena)
 ---
 
 # Plan de ensayos (rev. 3.0)
@@ -10,11 +10,15 @@ fuente: plan de ensayos rev. 3.0 (11-dic-2026), más lo aprendido en las corrida
 **Objetivo:** saber cuánto torque tiene que dar cada motor del rover real para subir 30° sostenidos y
 moverse en arena. Se mide en el modelo y se pasa al rover real con λ = 0,5:
 
-$$T_{real} = 8\cdot T_{duro} + 4\cdot(T_{arena} - T_{duro})$$
+$$T_{real} = 8\cdot T_{duro} + f\cdot(T_{arena} - T_{duro}), \qquad f \approx 4 \text{ a } 6{,}3$$
+
+f depende de cuánto se aplasta la rueda en la arena y **todavía no está medido**: lo da el Ensayo F.
+Hasta entonces se informa el rango ([metodología](../10-metodologia-similitud.md) §11).
 
 **Versión para imprimir, con planillas de registro:**
 [Ensayos_Traccion_Modelo_ERC_rev3.pdf](../../pdf/Ensayos_Traccion_Modelo_ERC_rev3.pdf).
-Si el PDF y este archivo no coinciden, **manda este archivo**. Reemplaza al
+Si el PDF y este archivo no coinciden, **manda este archivo**. **El PDF es anterior al 30-dic:** usa
+f = 4 fijo y no trae los Ensayos R, F ni el de dientes. Reemplaza al
 [plan rev. 2.0](../../90-archivo/plan-de-ensayos-rev2.md).
 
 | Qué buscás | Dónde |
@@ -36,8 +40,14 @@ Si el PDF y este archivo no coinciden, **manda este archivo**. Reemplaza al
 | 4 | **Ensayo A: constante del motor** | K, I₀ y R de cada motor | fuente de banco, brazo, balanza de cocina, multímetro | – | sin correr |
 | 5 | Ensayo A': corrección por ciclo de trabajo | Comprueba I_motor = I_TMCS / D | multímetro en serie | 4 | sin correr |
 | 6 | Ensayo B (opcional) | K por un segundo camino | fuente, multímetro | 4 | sin correr |
-| 7 | D0: ensayo de método | Procedimiento depurado. **No se extrapola** | anclaje, balanza de gancho | 1, 3, 4, 5 | sin correr |
-| 8 | **D: ensayo definitivo** | Torque del rover real | lastre, rampa, superficies | 7 | sin correr |
+| 7 | **Ensayo R: deformación y huella de la rueda** | Si la rueda real se comporta como la del modelo | pesas, superficie plana, pintura y papel | – | sin correr |
+| 8 | D0: ensayo de método | Procedimiento depurado. **No se extrapola** | anclaje, balanza de gancho | 1, 3, 4, 5 | sin correr |
+| 9 | **D: ensayo definitivo** | Torque del rover real | lastre, rampa, superficies | 8 | sin correr |
+| 10 | **Ensayo F: arrastre en arena** | Factor f y agarre de los dientes en las dos escalas | carrito, balanza de gancho, **dos ruedas reales** | 7 | sin correr |
+| 11 | Ensayo de dientes | Qué diente conviene para la rueda final | variantes impresas, arena, escalones | 8 | sin correr |
+
+El Ensayo F no frena al D: solo achica el rango al pasar al rover real. La mitad del modelo se puede
+hacer ya; la otra mitad espera las dos ruedas reales.
 
 Las tres corridas en arena de diciembre son preliminares y no reemplazan a ninguno.
 
@@ -181,6 +191,21 @@ queda solo para piso duro con la balanza como referencia, y se revisa antes de i
 Motor libre a 6, 9 y 12 V; E = V − I·R con **la R medida en el Ensayo A**, no la de hoja. Un
 rendimiento despejado entre 0,55 y 0,70 da la K por buena.
 
+## Ensayo R — deformación y huella de la rueda
+
+Comprueba que la rueda real sea equivalente a la del modelo. **Conviene hacerlo con dos ruedas reales,
+antes de fabricar las cuatro.** El fundamento está en la
+[metodología](../10-metodologia-similitud.md) §10. Los límites son propuesta nuestra, no una norma.
+
+| Paso | Qué se hace | Pasa si |
+|---|---|---|
+| 1. Geometría | Medir las dos ruedas impresas: ancho, rayos, banda y dientes | Relación 2,0 ± 5 % en espesores |
+| 2. Deformación | Cargar la rueda del modelo con 2,5 y 3,1 kg y la real con 10 y 12,5 kg, sobre superficie plana | Los porcentajes difieren en menos de 1 punto |
+| 3. Huella | Pintar la banda y apoyarla sobre papel con esas cargas | El área de la huella real es 4 veces la del modelo, ± 10 % |
+
+**La parte del modelo se puede hacer ya, y sirve para probar el código de deformación de Mecánica:** si
+no reproduce lo medido en la rueda del modelo, el resultado de la rueda final tampoco es confiable.
+
 ## D0 — ensayo de método en piso duro
 
 El rover, en plano, tira de una soga atada a un anclaje a través de la balanza de gancho. La rampa
@@ -226,6 +251,45 @@ misma batería.
 **Condiciones previas:** masa objetivo alcanzada con lastre, radio efectivo medido, y Ensayos 0, CM,
 C, A, A' y D0 aprobados.
 
+## Ensayo F — factor de arena, por arrastre
+
+Mide f sin motores ni electrónica: un carrito con dos ruedas y pesas, tirado con la balanza de gancho,
+lento y parejo. Primero con dos ruedas del modelo y después con dos reales, a 2,5 y 3,1 kg por rueda
+contra 10 y 12,5 kg. Misma arena, rastrillada igual antes de cada pasada.
+
+- **Ruedas libres:** la fuerza es la resistencia de la arena. Restar la medida en piso duro, para
+  descontar el rozamiento de los ejes. Entonces **f = 2 · F_real / F_modelo**: si la fuerza real es 2
+  veces la del modelo, f = 4; si es 3,2 veces, f ≈ 6,3.
+- **Ruedas trabadas:** la fuerza máxima dividida por el peso es el agarre de los dientes. Si da
+  parecido en las dos escalas, el diente se traslada bien.
+
+**Límite del método:** no incluye la arena que excava una rueda con tracción, así que f sigue siendo
+aproximado. **Qué se sacrifica:** hay que fabricar dos ruedas reales antes que las cuatro; a cambio, si
+algo no cierra se corrige con dos hechas.
+
+## Ensayo de dientes — comparación de variantes
+
+Mecánica define dos o tres variantes. Se compara siempre en las mismas condiciones, porque la
+comparación es más confiable que el valor absoluto. Qué se traslada y qué no está en la
+[metodología](../10-metodologia-similitud.md) §10.3.
+
+1. Cambiar **una sola variable por vez**: altura, después separación, después forma.
+2. 12,5 kg en todas las variantes, con arena seca rastrillada igual antes de cada corrida.
+3. Tres corridas por variante, alternando el orden. Si la diferencia es menor que la dispersión, son
+   equivalentes y decide la facilidad de fabricación.
+4. Comparar con números sin unidades, que pasan directo al rover real:
+
+| Prueba | Qué se mide | Qué se compara |
+|---|---|---|
+| Tiro en arena | fuerza máxima con balanza de gancho | fuerza / peso |
+| Avance en arena | torque a velocidad constante | torque / (peso × radio) |
+| Obstáculo | escalones de 25, 50 y 75 mm (50, 100 y 150 mm en el real) | altura máxima / diámetro, y torque máximo |
+| Piso duro | tiro y vibración | fuerza / peso |
+
+**Límite del motor:** los 11 a 17 N·m por rueda que pide la hoja de Mecánica para trepar equivalen a
+1,4 a 2,1 N·m en el modelo, unos 2,5 a 3,8 A por motor con la K de hoja. Solo intentos de pocos
+segundos, con pausa. Si no sube, mirar si la rueda patinó (diente) o se frenó (motor).
+
 ---
 
 ## Si el rover se desvía al avanzar
@@ -243,17 +307,20 @@ No usar el lazo de velocidad para esto durante los ensayos de torque.
 
 La lista única está en
 [03-conflictos-abiertos.md](../../00-contexto/03-conflictos-abiertos.md) §4. Para el plan pesan sobre
-todo la definición de torque umbral, una superficie más parecida al terreno que la madera y el ancho
-de la rueda real. También hace falta coordinar el lecho de arena para el Ensayo D.
+todo la definición de torque umbral, una superficie más parecida al terreno que la madera, las medidas
+de las dos ruedas y dos ruedas reales para los Ensayos R y F. También hace falta coordinar el lecho de
+arena para el Ensayo D.
 
 ## Próximos pasos
 
 1. Arreglar lo que apareció en arena: piñón del motor 4 y caída de tensión
    ([resultados-ensayos.md](resultados-ensayos.md) §1.6).
 2. **Ensayo A** en los cuatro motores.
-3. **Ensayo 0**, Ensayo CM y Ensayo C, ya con 10,0 kg.
+3. **Ensayo 0**, Ensayo CM y Ensayo C, ya con 10,0 kg. En la misma sesión, Ensayo R con la rueda del
+   modelo.
 4. Ensayo A' y D0.
 5. Ensayo D.
+6. Ensayo F y ensayo de dientes, cuando estén las ruedas.
 
 El orden completo del subsistema está en el
 [contexto maestro](../../00-contexto/00-contexto-maestro.md) §7.

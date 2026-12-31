@@ -1,7 +1,7 @@
 ---
 titulo: Rover ERC — subsistema de Electrónica y Potencia
 estado: vigente
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: migracion.md (árbol y mapeo de los cuatro documentos fuente)
 ---
 
@@ -110,7 +110,7 @@ rover-erc/
 | Archivo | Qué tiene |
 |---|---|
 | [00-estado-actual.md](20-modelo-escala/00-estado-actual.md) | Estado de validación de la placa por bloque y cambios confirmados respecto del PDF. |
-| [10-metodologia-similitud.md](20-modelo-escala/10-metodologia-similitud.md) | λ = 0,5, masa objetivo y lastre, centro de masa y reparto de carga, y qué valida el modelo. |
+| [10-metodologia-similitud.md](20-modelo-escala/10-metodologia-similitud.md) | λ = 0,5, masa objetivo y lastre, centro de masa y reparto de carga, deformación y dientes de la rueda, factor de arena, y qué valida el modelo. |
 | [20-electronica/arquitectura-electrica.md](20-modelo-escala/20-electronica/arquitectura-electrica.md) | Cadena de potencia, rieles y presupuesto del riel de 3,3 V. |
 | [20-electronica/encoders-pcnt.md](20-modelo-escala/20-electronica/encoders-pcnt.md) | Acondicionamiento de los ocho canales y uso del periférico PCNT. |
 | [20-electronica/drivers-bts7960.md](20-modelo-escala/20-electronica/drivers-bts7960.md) | Habilitaciones, estado del canal 4 en el arranque (V1) y desacople local. |

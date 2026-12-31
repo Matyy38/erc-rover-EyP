@@ -1,7 +1,7 @@
 ---
 titulo: Requisitos de motor de tracción — rover real
 estado: en revision
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: requisitos-motor-rover-real.md (cálculos manuales del equipo de mecánica, 2 hojas, + informe mecánico jul-2026); respuestas de Mecánica del 11-dic-2026
 ---
 
@@ -19,7 +19,7 @@ Por rueda, **a la salida de la caja reductora**, con rueda de 0,30 m y bus de 24
 | Potencia eléctrica por motor, subiendo 30° a 1 m/s | 89 a 111 W de promedio | calculado, rendimiento 0,55 supuesto |
 
 **La arena suma torque a esto** y todavía no tiene un número de diseño. Las corridas preliminares
-(~25°, 40 kg) dieron un piso de 7 a 9 N·m de promedio por rueda:
+(~25°, 40 kg) dieron un piso de 7 a 10 N·m de promedio por rueda:
 [resultados-ensayos.md](../../20-modelo-escala/50-ensayos/resultados-ensayos.md). No comprar motores
 con estos números antes del Ensayo D.
 

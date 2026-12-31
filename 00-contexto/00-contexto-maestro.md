@@ -1,9 +1,9 @@
 ---
 titulo: Contexto maestro — Rover ERC, subsistema de Electrónica y Potencia
 owner: Matías Bélico
-version: 2.7
+version: 2.8
 estado: vigente
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: 00-contexto-maestro.md (fuente original en 90-archivo/fuentes-originales/), reducido a índice de estado
 alcance: subsistema de potencia y electrónica
 proposito: documento raíz del repo. Estado, conflictos abiertos y próximos pasos. El detalle técnico vive en los archivos que este índice referencia.
@@ -86,10 +86,10 @@ Desarrollo y consulta consolidada a Mecánica en
 
 | Tema | Estado | Detalle |
 |---|---|---|
-| Escala, motor y qué valida el modelo | **Cerrada (11-dic): λ = 0,5**, ruedas de 150 mm. Se ajusta la masa con lastre | [10-metodologia-similitud.md](../20-modelo-escala/10-metodologia-similitud.md) |
+| Escala, motor y qué valida el modelo | **Cerrada (11-dic): λ = 0,5**, ruedas de 150 mm. Se ajusta la masa con lastre, la misma en arena y en piso rígido. **Abierto (30-dic):** el factor de arena, que no es fijo, y que la rueda real sea el doble en todo | [10-metodologia-similitud.md](../20-modelo-escala/10-metodologia-similitud.md) |
 | Placa y electrónica | El modelo anda completo. **Abierto:** motor 4 en falso, caída de tensión con carga, inclinación del MPU, y registrar si F2 ya se cambió | [00-estado-actual.md](../20-modelo-escala/00-estado-actual.md) |
 | Puntos V1 a V14 | Hipótesis de escritorio pendientes de medir, no defectos. V7 verificado (seta). V1 mitigado sin verificar. V3 mitigado con convertidores separados; se cierra con el barrido de servos con el PTC de 3 A. V2, V4 y V10 no aplican. V13: F2 era un X50 (~0,5 A), causa probable; sin registrar si ya se cambió por uno de 3 A. V14: F o T en F3..F6. El resto, sin medir | [pendientes-de-verificacion.md](../20-modelo-escala/30-pcb/pendientes-de-verificacion.md) |
-| Ensayos: plan | Rev. 3.0. Ninguno de los ensayos del plan corrido | [plan-de-ensayos.md](../20-modelo-escala/50-ensayos/plan-de-ensayos.md) |
+| Ensayos: plan | Rev. 3.0, con los ensayos de rueda, arrastre y dientes sumados el 30-dic. Ninguno de los ensayos del plan corrido | [plan-de-ensayos.md](../20-modelo-escala/50-ensayos/plan-de-ensayos.md) |
 | Ensayos: resultados | Preliminares en arena (26-dic). Dan un orden de magnitud, no un valor de diseño | [resultados-ensayos.md](../20-modelo-escala/50-ensayos/resultados-ensayos.md) |
 | Pinout | Fuente única de verdad | [mapa-gpio.md](../20-modelo-escala/40-firmware/mapa-gpio.md) |
 
@@ -144,12 +144,15 @@ rev. 3.0 y de lo que falló en arena.
 | 4 | Ensayo A' | Corrección por D | 7.1 #4 |
 | 5 | **D0**, ensayo de método en piso duro | Método del Ensayo D | #2 a #4 |
 | 6 | **Ensayo D**, en piso duro y arena | Torque del rover real | #5 y lecho de arena |
+| 7 | **Ensayo R**, deformación y huella: ya con la rueda del modelo, después con la real | Que la rueda final sea equivalente; probar el código de Mecánica | la parte real, dos ruedas de Mecánica |
+| 8 | **Ensayo F**, arrastre en arena | Factor de arena, hoy un rango | dos ruedas reales |
+| 9 | Ensayo de dientes | Diente de la rueda final | #5 y variantes de Mecánica |
 
 ### 7.3 Rover final
 
 | # | Acción | Desbloquea | Bloqueado por |
 |---|---|---|---|
-| 1 | **Consulta única a Mecánica**: hoja de torque rehecha, velocidad en pendiente, ancho de rueda, dirección ([lista](03-conflictos-abiertos.md), §4) | Requisitos de motor y driver de dirección | conviene llevar el Ensayo 0 |
+| 1 | **Consulta única a Mecánica**: hoja de torque rehecha, velocidad en pendiente, medidas de las ruedas, dirección ([lista](03-conflictos-abiertos.md), §4) | Requisitos de motor y driver de dirección | conviene llevar el Ensayo 0 |
 | 2 | Rehacer cableado y protecciones con la corriente nueva | Calibres y fusibles | #1 |
 | 3 | Motor de reemplazo del 42RBL04A | Rover final | #1 y Ensayo D |
 | 4 | Presupuesto de corriente de los otros subsistemas | Batería y PDB | otros subsistemas |

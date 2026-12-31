@@ -1,7 +1,7 @@
 ---
 titulo: Conflictos abiertos con Mecánica
 estado: vigente
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: 00-contexto-maestro.md §4 + requisitos-motor-rover-real.md (conflicto μ/pendiente); respuestas de Mecánica del 11-dic-2026 (plan de ensayos rev. 3.0)
 ---
 
@@ -106,10 +106,16 @@ Lista única: los demás archivos enlazan acá.
 | 3 | ¿El μ = 0,4 está medido o asumido, y para qué terreno? | Conflicto 2 |
 | 4 | ¿Hay una superficie más parecida al terreno de la ERC que la madera para el Ensayo 0? | Que el μ medido valga para la competencia |
 | 5 | ¿Los 47 y 29 cm son la distancia entre ejes y la trocha del modelo? A escala dan 94 y 58 cm, y el chasis declarado es de 0,8 × 0,4 m | Reparto de carga y vuelco |
-| 6 | Ancho de la rueda real (la del modelo debería medir la mitad) | Que el hundimiento en arena sea comparable |
+| 6 | De las dos ruedas (modelo y real): ancho, material, relleno y espesores de rayos, banda y dientes. La real tiene que ser el doble en todo | Que la deformación y el hundimiento sean comparables ([metodología](../20-modelo-escala/10-metodologia-similitud.md) §10) |
 | 7 | Masa y centro de masa del brazo real; masa y posición del perforador | Lastre representativo |
 | 8 | Altura del centro de masa y distancia entre ejes del rover real | Torque de las ruedas traseras en 30° |
 | 9 | ¿Aceptan la definición de torque umbral propuesta en el plan de ensayos? | Criterio del Ensayo D |
 | 10 | NEMA 23 de dirección: modelo o corriente por fase, reducción hasta la rueda, y si entra un imán o un final de carrera en el eje de salida | Driver de dirección: [electronica-direccion.md](../10-rover-final/20-potencia/electronica-direccion.md) |
+| 11 | ¿Con qué carga se calculó el ~8 % de deformación de la rueda final, y es sobre el diámetro o el radio? Correr el mismo código con la rueda del modelo a 2,5 y 3,1 kg | Comprobar el código contra una medición (Ensayo R) |
+| 12 | ¿Pueden fabricar dos ruedas reales antes que las cuatro? | Ensayos R y F: factor de arena y equivalencia de los dientes |
+| 13 | Dos o tres variantes de diente en escala modelo | Ensayo de dientes |
+
+Las preguntas 6 y 11 a 13 van en el
+[PDF de masa, rueda y dientes](../pdf/Masa_Rueda_y_Dientes_Modelo_para_Mecanica.pdf) del 30-dic.
 
 Conviene hacer primero el Ensayo 0 y llevar ese número junto con las preguntas 3 y 4.

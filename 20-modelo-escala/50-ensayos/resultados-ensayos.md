@@ -1,7 +1,7 @@
 ---
 titulo: Resultados de ensayos del modelo a escala
 estado: preliminar
-fecha: 2026-12-26
+fecha: 2026-12-30
 fuente: arena_piso_recto.csv, arena_25_gr_patina_lowbat.csv y arena_40_gr_patina_lowbat.csv (esta carpeta); condiciones reportadas por Matías el 26-dic-2026
 ---
 
@@ -9,12 +9,16 @@ fuente: arena_piso_recto.csv, arena_25_gr_patina_lowbat.csv y arena_40_gr_patina
 
 ## 1. Ensayos preliminares en arena (cargados el 26-dic-2026)
 
-**Orden de magnitud para el rover real de 40 kg: 7 a 9 N·m por rueda en promedio, en arena a 25°.
+**Orden de magnitud para el rover real de 40 kg: 7 a 10 N·m por rueda en promedio, en arena a 25°.
 Es un piso, no un valor de diseño:** la batería estaba baja, el motor 4 giró en falso en buena parte
 de las corridas y K sigue sin medirse. En la pendiente de 40° el torque no alcanzó ni para el peso.
 
 No son el Ensayo D: no hubo balanza de gancho, ni referencia en piso duro, ni la masa objetivo. Ver
 [plan-de-ensayos.md](plan-de-ensayos.md).
+
+> **Corrección (30-dic-2026).** Antes decía 7 a 9 N·m, con el factor de arena fijo en 4. Ese factor va de
+> 4 a 6,3 según cuánto se aplaste la rueda ([metodología](../10-metodologia-similitud.md) §11). **El PDF
+> y la planilla de abajo siguen con 4.**
 
 Versión para Mecánica, con las columnas del CSV explicadas y los tres archivos adjuntos:
 [Ensayos_Arena_Preliminares_para_Mecanica.pdf](../../pdf/Ensayos_Arena_Preliminares_para_Mecanica.pdf).
@@ -61,26 +65,26 @@ I_batería / D y la R de hoja. **No valida K**, que sigue dependiendo del Ensayo
 
 ### 1.3 Del modelo al rover real
 
-T_real = (8 · T_peso + 4 · T_arena) · 40 / 34,8, por rueda. No hay medición en piso duro, así que
-T_peso se calcula (m·g·sen θ·R / 4) y T_arena es lo que sobra. θ es el del sensor con el rover quieto
+T_real = (8 · T_peso + f · T_arena) · 40 / 34,8, por rueda, con f entre 4 y 6,3. No hay medición en
+piso duro, así que T_peso se calcula (m·g·sen θ·R / 4) y T_arena es lo que sobra. θ es el del sensor con el rover quieto
 en B1 y B2, y los 40° medidos antes de la prueba en C3.
 
-| Tramo | θ | T rueda | T peso | T arena | T real, 40 kg | Con K ±20 % |
-|---|---|---|---|---|---|---|
-| B1 | 26,3° | 1,18 | 0,71 | 0,47 | **8,7 N·m** | 7,6 a 9,8 |
-| B2 | 26,3° | 0,75 | 0,71 | 0,04 | 6,7 N·m | 6,0 a 7,4 |
-| C3 | 40° | 0,84 | 1,03 | no alcanzó | más de 9,5 N·m | solo el peso, no depende de K |
+| Tramo | θ | T rueda | T peso | T arena | T real, 40 kg, f = 4 | T real, 40 kg, f = 6,3 | Con K ±20 % y los dos f |
+|---|---|---|---|---|---|---|---|
+| B1 | 26,3° | 1,18 | 0,71 | 0,47 | **8,7 N·m** | **9,9 N·m** | 7,6 a 11,6 |
+| B2 | 26,3° | 0,75 | 0,71 | 0,04 | 6,7 N·m | 6,8 N·m | 6,0 a 7,9 |
+| C3 | 40° | 0,84 | 1,03 | no alcanzó | más de 9,5 N·m | más de 9,5 N·m | solo el peso, no depende de K ni de f |
 
 - B1 es el tramo más representativo: es el único en pendiente con las 4 ruedas tirando.
 - **En 40° no alcanzó.** El torque medido en C3 queda por debajo del que pide solo el peso, incluso con
   K +20 % (1,00 contra 1,03 N·m). No sirve para escalar. Los 9,5 N·m del rover real salen de
   40 · 9,81 · sen 40° · 0,15 / 4, sin contar la arena.
 - Es promedio por rueda. En 25° las traseras llevan ~65 % del peso, así que necesitan ~1,3 veces:
-  ~11 N·m en el caso B1.
+  ~11 a 13 N·m en el caso B1.
 - El factor 40 / 34,8 es una corrección lineal. En la parte de arena es una aproximación: con 8,7 kg
   el modelo se hunde menos de lo que corresponde y T_arena queda baja.
 - En piso recto no se puede separar el peso, porque el terreno no era plano. Si todo fuera
-  hundimiento, da 2,4 a 4,5 N·m por rueda (A1 a A4).
+  hundimiento, da 2,4 a 4,5 N·m por rueda (A1 a A4) con f = 4, y hasta 7,0 con f = 6,3.
 
 ### 1.4 Qué se observó
 
